@@ -566,6 +566,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { passive: true });
 
+  initCursorEffects();
+  initThemeHoverEffects();
+
   initScrollAnimations();
   initSkillObserver();
   initContactForms();
@@ -585,6 +588,138 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+function initCursorEffects() {
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!supportsHover || document.body.dataset.cursorEffects === 'true') return;
+  document.body.dataset.cursorEffects = 'true';
+
+  document.body.classList.add('has-custom-cursor');
+
+  const glow = document.createElement('div');
+  glow.className = 'cursor-glow';
+  const ring = document.createElement('div');
+  ring.className = 'cursor-ring';
+  document.body.append(glow, ring);
+
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let ringX = targetX;
+  let ringY = targetY;
+  let lastTrail = 0;
+
+  const moveCursor = (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+
+    glow.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
+
+    const now = performance.now();
+    if (now - lastTrail > 42) {
+      lastTrail = now;
+      const trail = document.createElement('span');
+      trail.className = 'cursor-trail';
+      trail.style.left = `${targetX}px`;
+      trail.style.top = `${targetY}px`;
+      document.body.appendChild(trail);
+      setTimeout(() => trail.remove(), 420);
+    }
+
+    const target = event.target instanceof Element
+      ? event.target.closest('a, button, input, textarea, select, [role="button"]')
+      : null;
+    ring.classList.toggle('cursor-hover', Boolean(target));
+  };
+
+  window.addEventListener('pointermove', moveCursor, { passive: true });
+  window.addEventListener('mousemove', moveCursor, { passive: true });
+
+  function animateCursor() {
+    ringX += (targetX - ringX) * 0.48;
+    ringY += (targetY - ringY) * 0.48;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.addEventListener('pointerdown', (event) => {
+    const blast = document.createElement('span');
+    blast.className = 'click-blast';
+    blast.style.left = `${event.clientX}px`;
+    blast.style.top = `${event.clientY}px`;
+
+    for (let i = 0; i < 18; i++) {
+      const particle = document.createElement('i');
+      const angle = (360 / 18) * i + (Math.random() * 8 - 4);
+      const distance = 24 + Math.random() * 34;
+      particle.style.setProperty('--angle', `${angle}deg`);
+      particle.style.setProperty('--distance', `${distance}px`);
+      particle.style.width = `${3 + Math.random() * 3}px`;
+      particle.style.height = particle.style.width;
+      particle.style.animationDelay = `${Math.random() * 55}ms`;
+      blast.appendChild(particle);
+    }
+
+    document.body.appendChild(blast);
+    setTimeout(() => blast.remove(), 760);
+
+    ring.classList.add('cursor-click');
+    setTimeout(() => ring.classList.remove('cursor-click'), 180);
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', () => {
+    glow.classList.add('cursor-hidden');
+    ring.classList.add('cursor-hidden');
+  });
+  window.addEventListener('pointerenter', () => {
+    glow.classList.remove('cursor-hidden');
+    ring.classList.remove('cursor-hidden');
+  });
+}
+
+function initThemeHoverEffects() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const cards = document.querySelectorAll(
+    '.glass-card, .card-custom, .tool-card, .pos-card, .project-card, .expertise-card, .process-card, .coverage-item-card, .contact-info-card, .intake-section-card'
+  );
+
+  cards.forEach(card => {
+    card.classList.add('theme-spotlight-card');
+
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--tilt-x', `${(-y * 2.2).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${(x * 2.2).toFixed(2)}deg`);
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    });
+  });
+
+  const buttons = document.querySelectorAll('.btn, button, .nav-link, .tag-nav-btn, .filter-tab-btn');
+  buttons.forEach(button => {
+    button.addEventListener('pointermove', (event) => {
+      const rect = button.getBoundingClientRect();
+      const x = event.clientX - rect.left - rect.width / 2;
+      const y = event.clientY - rect.top - rect.height / 2;
+      button.style.setProperty('--mag-x', `${(x * 0.08).toFixed(2)}px`);
+      button.style.setProperty('--mag-y', `${(y * 0.10).toFixed(2)}px`);
+    }, { passive: true });
+
+    button.addEventListener('pointerleave', () => {
+      button.style.setProperty('--mag-x', '0px');
+      button.style.setProperty('--mag-y', '0px');
+    });
+  });
+}
 
 function initScrollAnimations() {
   const reveals = document.querySelectorAll('.reveal-up');

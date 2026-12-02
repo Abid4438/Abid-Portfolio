@@ -11,12 +11,12 @@
 <link href="https://api.fontshare.com/v2/css?f%5B%5D=clash-grotesk@200,300,400,500,600,700&display=swap" rel="stylesheet" />
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/style.css?v=20261203-hover" />
 <style>
-/* Reference-style glass, lime tag, center layout — applied to existing content */
+/* Reference-style glass, indigo tag, center layout — applied to existing content */
 .ref-glass{background:rgba(17,17,19,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:1.5rem;padding:2.5rem;transition:all .25s ease}
-.ref-glass:hover{border-color:rgba(89,203,232,.35);box-shadow:0 0 30px rgba(89,203,232,.1),0 0 60px rgba(89,203,232,.05)}
-.ref-tag{font-family:'Clash Grotesk',system-ui,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;border:1px solid rgba(89,203,232,.35);background:rgba(89,203,232,.12);color:#59cbe8;display:inline-block;margin-bottom:1.25rem}
+.ref-glass:hover{border-color:rgba(132,147,226,.35);box-shadow:0 0 30px rgba(132,147,226,.1),0 0 60px rgba(132,147,226,.05)}
+.ref-tag{font-family:'Clash Grotesk',system-ui,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;border:1px solid rgba(132,147,226,.35);background:rgba(132,147,226,.12);color:#8493e2;display:inline-block;margin-bottom:1.25rem}
 .ref-centered{max-width:72rem;margin:0 auto;padding:0 1.5rem}
 .ref-section{padding:6rem 0!important;position:relative}
 .ref-blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.35;z-index:-1}
@@ -46,7 +46,7 @@
   </div>
 </nav>
 
-<!-- HOME / HERO — reference layout: large heading + lime tag + centered content -->
+<!-- HOME / HERO — reference layout: large heading + indigo tag + centered content -->
 <section id="home" class="hero-section ref-section" style="min-height:100vh;display:flex;align-items:center;">
   <div class="ref-centered text-center" style="position:relative;z-index:2">
     <div class="ref-tag">Software Test Engineer (QA)</div>
@@ -71,15 +71,15 @@
   </div>
 </section>
 
-<!-- EXPERTISE — reference "Technical Arsenal" cards with lime tag -->
+<!-- EXPERTISE — reference "Technical Arsenal" cards with indigo tag -->
 <section id="expertise" class="ref-section" style="background:linear-gradient(180deg,#08090c 0%,#060609 100%)">
   <div class="ref-centered">
     <div class="ref-tag">Expertise</div>
     <h2 class="display-5 fw-bold mb-5" style="font-family:'Clash Grotesk',system-ui,sans-serif;letter-spacing:-.03em">What I Test</h2>
     <div class="row g-4">
-      <div class="col-md-4"><div class="ref-glass"><i class="fa-solid fa-bug fs-2 mb-3" style="color:#59cbe8"></i><h4 class="h5 fw-bold" style="font-family:'Clash Grotesk'">Bug Tracking</h4><p style="color:#f2f1ecaa;font-size:.92rem">Severity classification, reproduction steps, regression checks.</p></div></div>
-      <div class="col-md-4"><div class="ref-glass"><i class="fa-solid fa-plug-circle-bolt fs-2 mb-3" style="color:#59cbe8"></i><h4 class="h5 fw-bold" style="font-family:'Clash Grotesk'">API Testing</h4><p style="color:#f2f1ecaa;font-size:.92rem">Postman collections, endpoint validation, auth flows.</p></div></div>
-      <div class="col-md-4"><div class="ref-glass"><i class="fa-solid fa-shield-halved fs-2 mb-3" style="color:#59cbe8"></i><h4 class="h5 fw-bold" style="font-family:'Clash Grotesk'">POS / Web QA</h4><p style="color:#f2f1ecaa;font-size:.92rem">Point-of-sale workflows, cross-browser checks, mobile.</p></div></div>
+      <div class="col-md-4"><div class="ref-glass"><i class="fa-solid fa-bug fs-2 mb-3" style="color:#8493e2"></i><h4 class="h5 fw-bold" style="font-family:'Clash Grotesk'">Bug Tracking</h4><p style="color:#f2f1ecaa;font-size:.92rem">Severity classification, reproduction steps, regression checks.</p></div></div>
+      <div class="col-md-4"><div class="ref-glass"><i class="fa-solid fa-plug-circle-bolt fs-2 mb-3" style="color:#8493e2"></i><h4 class="h5 fw-bold" style="font-family:'Clash Grotesk'">API Testing</h4><p style="color:#f2f1ecaa;font-size:.92rem">Postman collections, endpoint validation, auth flows.</p></div></div>
+      <div class="col-md-4"><div class="ref-glass"><i class="fa-solid fa-shield-halved fs-2 mb-3" style="color:#8493e2"></i><h4 class="h5 fw-bold" style="font-family:'Clash Grotesk'">POS / Web QA</h4><p style="color:#f2f1ecaa;font-size:.92rem">Point-of-sale workflows, cross-browser checks, mobile.</p></div></div>
     </div>
   </div>
 </section>
@@ -148,6 +148,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js?v=20261203-hover"></script>
 <script>
 // Simple scroll progress
 window.addEventListener('scroll', () => {
