@@ -704,7 +704,7 @@ function initThemeHoverEffects() {
     });
   });
 
-  const buttons = document.querySelectorAll('.btn, button, .nav-link, .tag-nav-btn, .filter-tab-btn');
+  const buttons = document.querySelectorAll('.btn, button, .tag-nav-btn, .filter-tab-btn');
   buttons.forEach(button => {
     button.addEventListener('pointermove', (event) => {
       const rect = button.getBoundingClientRect();

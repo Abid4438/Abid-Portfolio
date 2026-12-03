@@ -236,6 +236,9 @@ section { position: relative; padding: var(--section-pad) 0 !important; }
   border-bottom-color: rgba(167, 139, 250, 0.3);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
   padding: 0.6rem 0;
+  min-height: 72px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 .navbar-brand {
   font-family: var(--font-heading);
@@ -259,27 +262,36 @@ section { position: relative; padding: var(--section-pad) 0 !important; }
   color: rgba(242, 241, 236, 0.4);
   padding: 0.5rem 0.95rem !important;
   border-radius: 999px;
-  transition: all 0.22s ease;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  width: auto;
+  white-space: nowrap;
+  transform: none !important;
 }
-.nav-link i { font-size: 0.85rem; opacity: 0.75; transition: transform 0.2s ease, opacity 0.2s ease; }
-.nav-link:hover, .nav-link.active {
+.nav-link i {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  transform: none !important;
+}
+.nav-link:hover,
+.nav-link.active {
   color: #ffffff;
   background: rgba(132, 147, 226, 0.10);
+  transform: none !important;
 }
-.nav-link:hover i, .nav-link.active i {
+.nav-link:hover i,
+.nav-link.active i {
   opacity: 1;
   color: var(--primary-light);
-  transform: translateY(-1px);
+  transform: none !important;
 }
-.nav-link:active {
-  transform: scale(0.94);
-  transition: transform 0.12s ease;
-}
+.nav-link:active,
 .nav-link:active i {
-  transform: scale(0.9) translateX(-1px);
+  transform: none !important;
+  transition: none;
 }
 
 /* 5b. Home Section Tag Navigation */
@@ -2075,7 +2087,6 @@ a:hover { color: #bdc6fb; }
 
   .btn,
   button,
-  .nav-link,
   .tag-nav-btn,
   .filter-tab-btn {
     --mag-x: 0px;
@@ -2090,7 +2101,6 @@ a:hover { color: #bdc6fb; }
 
   .btn:active,
   button:active,
-  .nav-link:active,
   .tag-nav-btn:active,
   .filter-tab-btn:active {
     transform: translate(var(--mag-x), var(--mag-y)) scale(0.96);
