@@ -1,5 +1,5 @@
 /**
- * Abid Ali - Software Test Engineer (QA) Portfolio
+ * Abid Ali - Software QA Engineer Portfolio
  * High-Performance Interactive Logic & Dynamic Components
  */
 
@@ -11,6 +11,13 @@ const expertiseData = [
     title: 'Manual & Functional Testing',
     desc: 'End-to-end manual validation of software features against business logic, user stories, acceptance criteria, and edge-case behaviors.',
     tags: ['Test Cases', 'Boundary Value', 'Equivalence Partitioning', 'Positive/Negative Paths']
+  },
+  {
+    category: 'ecommerce',
+    icon: 'fa-cart-shopping',
+    title: 'Ecommerce & POS Workflow Testing',
+    desc: 'Testing online ordering journeys through POS order management, including carts, checkout, payments, discounts, inventory, and back-office workflows.',
+    tags: ['Online Ordering', 'Cart & Checkout', 'Payments & Discounts', 'Inventory']
   },
   {
     category: 'core',
@@ -30,8 +37,15 @@ const expertiseData = [
     category: 'api',
     icon: 'fa-network-wired',
     title: 'API Testing & Debugging',
-    desc: 'Rigorous RESTful endpoint validation using Postman: inspecting status codes, payloads, error responses, authentication tokens, and rate limits.',
-    tags: ['Postman', 'Payload Validation', 'Auth Tokens', 'Response Times']
+    desc: 'API testing with Postman, including request and response checks, status code validation, and debugging support.',
+    tags: ['Postman', 'Request & Response', 'Status Codes', 'DevTools']
+  },
+  {
+    category: 'api',
+    icon: 'fa-gauge-high',
+    title: 'Basic Load Testing',
+    desc: 'Basic load testing with JMeter and browser network analysis using Chrome DevTools.',
+    tags: ['JMeter', 'Basic Load Testing', 'Network Analysis']
   },
   {
     category: 'api',
@@ -93,13 +107,19 @@ const expertiseData = [
 
 const toolsData = [
   { icon: 'fa-paper-plane', name: 'Postman', cat: 'API Testing', desc: 'REST API validation, endpoint tests, headers & auth tokens', badge: 'Expert' },
+  { icon: 'fa-ticket', name: 'Jira', cat: 'Defect Tracking', desc: 'Defect logging, prioritization, and issue tracking' },
   { icon: 'fa-ticket', name: 'Redmine', cat: 'Defect Tracking', desc: 'Issue logging, lifecycle triage, attachments & ticket tracking', badge: 'Advanced' },
-  { icon: 'fa-chrome', name: 'Chrome DevTools', cat: 'Inspection', desc: 'Console debugging, Network tab waterfall, responsive modes', badge: 'Advanced' },
-  { icon: 'fa-code', name: 'VS Code Debugger', cat: 'Code Analysis', desc: 'Source code inspection, breakpoints & root-cause isolation', badge: 'Advanced' },
+  { icon: 'fa-chrome', name: 'Chrome DevTools', cat: 'Inspection', desc: 'Network analysis, browser inspection, and responsive checks', badge: 'Advanced' },
+  { icon: 'fa-code', name: 'VS Code Debugger', cat: 'Code Analysis', desc: 'Source inspection, debugging, and root-cause analysis', badge: 'Advanced' },
+  { icon: 'fa-gauge-high', name: 'JMeter', cat: 'Basic Load Testing', desc: 'Basic load testing and response observation' },
+  { icon: 'fa-file-excel', name: 'MS Excel', cat: 'Documentation & Reporting', desc: 'QA notes, test records, and reporting' },
+  { icon: 'fa-file-word', name: 'MS Word', cat: 'Documentation & Reporting', desc: 'QA documentation and reporting' },
   { icon: 'fa-database', name: 'SQL / Databases', cat: 'Data Verification', desc: 'Complex SELECT queries, JOINs, transaction verification', badge: 'Advanced' },
   { icon: 'fa-cubes', name: 'C# / ASP.NET Core', cat: 'Development', desc: 'Backend architecture, MVC structure, OOP fundamentals', badge: 'Proficient' },
   { icon: 'fa-code-branch', name: 'Git & GitHub', cat: 'Version Control', desc: 'Branching, PR reviews, release tracking, commit history', badge: 'Advanced' },
-  { icon: 'fa-wand-magic-sparkles', name: 'AI QA Acceleration', cat: 'Modern Tools', desc: 'Cursor, Claude & Codex for test script & scenario generation', badge: 'Proficient' }
+  { icon: 'fa-wand-magic-sparkles', name: 'AI-Augmented QA', cat: 'Modern Tools', desc: 'Cursor, Claude, Codex, Grok, and Jasper' },
+  { icon: 'fa-code', name: 'React / TypeScript', cat: 'Web Development', desc: 'React, TypeScript, Vite, Tailwind CSS, Zustand, and Zod' },
+  { icon: 'fa-laptop-code', name: 'Web Technologies', cat: 'Development', desc: 'JavaScript, C++, SQL, HTML/CSS, SQL Server, MVC, Bootstrap, and jQuery' }
 ];
 
 const posModulesData = [
@@ -158,26 +178,29 @@ const processStepsData = [
   }
 ];
 
-const projectsData = [
+const experienceData = [
   {
     role: 'Software Test Engineer (QA)',
     company: 'Arkhitech',
     location: 'Lahore, Pakistan',
-    duration: 'Sep 2025 — Present',
-    summary: 'Spearheading end-to-end manual QA for enterprise POS systems (Restaurant & Retail) and a modern team-management web application.',
+    duration: 'Sep 2025 - Present',
+    summary: 'End-to-end manual QA across live restaurant and retail POS systems, a team-management web application, and a restaurant drink-pairing recommendation engine.',
     highlights: [
-      'Executed full manual, functional, regression, sanity, exploratory and UAT test cycles across POS desktop, web and native mobile apps.',
-      'Validated critical restaurant and retail POS workflows: inventory tracking, thermal printing, payment gateway flows, and offline sync.',
-      'Collaborated closely with engineering squads to reproduce complex bugs, verify hotfixes, and maintain seamless release cycles.'
+      'Test complete ecommerce flows from online ordering websites through POS order management, including cart, checkout, payments, discounts, inventory, and order handling.',
+      'Execute functional, regression, smoke, sanity, exploratory, UAT, and end-to-end testing across Windows, macOS, Android, and iOS.',
+      'Test APIs with Postman and debug with Chrome DevTools and the VS Code debugger to isolate root causes.',
+      'Log, prioritize, and track defects in Redmine and Jira; work with developers to reproduce, triage, and resolve issues, helping reduce turnaround on critical bugs.',
+      'Perform cross-browser and cross-OS compatibility testing and use Cursor, Claude, and Codex to accelerate QA scripting, debugging, and documentation.',
+      'Contribute to process improvements that support product reliability and QA standards.'
     ],
-    types: ['Manual Testing', 'Regression QA', 'POS Hardware', 'API Testing', 'UAT', 'Cross-Platform'],
-    tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code', 'Electron POS']
+    types: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'E2E', 'Cross-Platform'],
+    tools: ['Postman', 'Jira', 'Redmine', 'Chrome DevTools', 'VS Code Debugger', 'Cursor', 'Claude', 'Codex']
   },
   {
     role: 'Software Engineer — ASP.NET Core Developer',
     company: 'SirizApps',
     location: 'Lahore, Pakistan',
-    duration: 'Jan 2024 — Jul 2025',
+    duration: 'Jan 2024 - Jul 2025',
     summary: 'Engineered scalable backend solutions and web services utilizing ASP.NET Core, MVC architecture, C#, and Microsoft SQL Server.',
     highlights: [
       'Built and maintained MVC web applications with clean database relationships, CRUD modules, and secure RESTful endpoints.',
@@ -191,7 +214,7 @@ const projectsData = [
     role: 'Web Developer',
     company: 'Perfect Solution',
     location: 'Islamabad, Pakistan',
-    duration: 'Jun 2023 — Dec 2023',
+    duration: 'Jun 2023 - Dec 2023',
     summary: 'Developed dynamic web applications, built responsive user interfaces, and conducted pre-release functional testing.',
     highlights: [
       'Designed responsive interfaces using Bootstrap, HTML5, CSS3, and JavaScript with cross-browser compatibility across all devices.',
@@ -199,6 +222,52 @@ const projectsData = [
     ],
     types: ['Web Development', 'UI/UX Testing', 'Responsive Design', 'Smoke QA'],
     tools: ['JavaScript', 'HTML5/CSS3', 'Bootstrap', 'C#', 'SQL']
+  }
+];
+
+const projectCardsData = [
+  {
+    name: 'Foodnerd',
+    categories: ['POS Systems', 'Desktop & Mobile'],
+    role: 'Software Test Engineer (QA)',
+    platforms: ['Electron desktop (Windows/macOS)', 'Android', 'iOS', 'Web'],
+    testingTypes: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'End-to-End', 'Cross-platform / Cross-browser'],
+    tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code Debugger'],
+    description: 'Manual QA of a point-of-sale system, covering core workflows such as inventory, thermal printing, payment flows, and offline sync.',
+    links: []
+  },
+  {
+    name: 'Howmuch',
+    categories: ['POS Systems', 'Desktop & Mobile'],
+    role: 'Software Test Engineer (QA)',
+    platforms: ['Electron desktop (Windows/macOS)', 'Android', 'iOS', 'Web'],
+    testingTypes: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'End-to-End', 'Cross-platform / Cross-browser'],
+    tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code Debugger'],
+    description: 'Manual QA of a point-of-sale system, covering core workflows such as inventory, thermal printing, payment flows, and offline sync.',
+    links: []
+  },
+  {
+    name: 'Fruitfull',
+    categories: ['Web Apps'],
+    role: 'Software Test Engineer (QA)',
+    platforms: ['Web'],
+    testingTypes: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'End-to-End', 'Cross-platform / Cross-browser'],
+    tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code Debugger'],
+    description: 'Manual QA of a team-management web application, validating new features and cross-browser behaviour.',
+    links: []
+  },
+  {
+    name: 'MOSS',
+    categories: ['Web Apps', 'Development'],
+    role: 'Developer and manual test-suite author',
+    platforms: ['Web'],
+    testingTypes: ['Manual test suite (99 cases)', 'Cart and promo rules', 'Checkout validation', 'Admin workflows', 'Cross-browser', 'Accessibility', 'Performance'],
+    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'Zod', 'React Hook Form'],
+    description: 'Ecommerce storefront and admin console with product discovery, cart and promo codes, checkout, order tracking, inventory, and customer accounts.',
+    links: [
+      { label: 'Live site', href: 'https://buyfrommoss.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/Abid4438/E-comm-Website' }
+    ]
   }
 ];
 
@@ -360,29 +429,30 @@ function populateProcessGrid(containerId) {
   if (!container) return;
 
   container.innerHTML = processStepsData.map((step, idx) => `
-    <div class="col-12 col-md-6 col-lg-4 reveal-up" style="animation-delay: ${idx * 80}ms">
-      <div class="glass-card process-step-card">
-        <div class="process-step-top">
-          <span class="process-step-num">${step.num}</span>
-          <div class="process-step-icon">
-            <i class="fa-solid ${step.icon}"></i>
+    <div class="workflow-step reveal-up" style="animation-delay: ${idx * 70}ms">
+      <div class="workflow-step-marker" aria-hidden="true">${step.num}</div>
+      <article class="workflow-card" aria-label="Phase ${step.num}: ${step.title}">
+        <div class="workflow-card-main">
+          <div class="workflow-card-heading">
+            <span class="workflow-card-icon" aria-hidden="true"><i class="fa-solid ${step.icon}"></i></span>
+            <h3>${step.title}</h3>
           </div>
+          <p>${step.desc}</p>
         </div>
-        <h4 class="text-white">${step.title}</h4>
-        <p>${step.desc}</p>
-        <div class="process-deliverable">
-          <i class="fa-solid fa-cube me-1 text-primary-light"></i> <strong>Output:</strong> ${step.deliv}
+        <div class="workflow-card-output">
+          <span class="workflow-output-label">Output</span>
+          <strong>${step.deliv}</strong>
         </div>
-      </div>
+      </article>
     </div>
   `).join('');
 }
 
-function populateProjectsGrid(containerId) {
+function populateExperienceGrid(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  container.innerHTML = projectsData.map((proj, idx) => `
+  container.innerHTML = experienceData.map((proj, idx) => `
     <div class="col-12 col-lg-4 reveal-up" style="animation-delay: ${idx * 100}ms">
       <article class="glass-card project-card">
         <div class="project-badge-bar">
@@ -412,6 +482,87 @@ function populateProjectsGrid(containerId) {
       </article>
     </div>
   `).join('');
+}
+
+const projectFilterOrder = ['POS Systems', 'Web Apps', 'Desktop & Mobile', 'Development'];
+
+function populateProjectsGrid(containerId) {
+  const container = document.getElementById(containerId);
+  const filters = document.getElementById('projectFilters');
+  if (!container) return;
+
+  const availableCategories = projectFilterOrder.filter(category =>
+    projectCardsData.some(project => project.categories.includes(category))
+  );
+
+  if (filters) {
+    filters.innerHTML = ['All', ...availableCategories].map((category, idx) => `
+      <button class="filter-tab-btn project-filter-btn${idx === 0 ? ' active' : ''}"
+        type="button" data-project-filter="${category}" aria-pressed="${idx === 0}">
+        ${category}
+      </button>
+    `).join('');
+
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('[data-project-filter]');
+      if (!button) return;
+
+      filters.querySelectorAll('[data-project-filter]').forEach(tab => {
+        const isActive = tab === button;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-pressed', isActive.toString());
+      });
+      renderProjectCards(button.dataset.projectFilter);
+    });
+  }
+
+  function renderProjectCards(activeCategory = 'All') {
+    const visibleProjects = activeCategory === 'All'
+      ? projectCardsData
+      : projectCardsData.filter(project => project.categories.includes(activeCategory));
+
+    container.innerHTML = visibleProjects.map((project, idx) => `
+      <div class="col-12 col-md-6 col-xl-4 reveal-up" style="animation-delay: ${idx * 70}ms">
+        <article class="glass-card portfolio-project-card">
+          <div class="portfolio-project-top">
+            <div class="portfolio-project-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+            <div class="portfolio-project-categories">
+              ${project.categories.map(category => `<span>${category}</span>`).join('')}
+            </div>
+          </div>
+          <h3 class="text-white">${project.name}</h3>
+          <p class="portfolio-project-summary">${project.description}</p>
+          <div class="portfolio-project-role">
+            <span>My role</span>
+            <strong>${project.role}</strong>
+          </div>
+          <div class="portfolio-project-details">
+            <div class="portfolio-project-detail">
+              <span>Platforms</span>
+              <div>${project.platforms.map(value => `<small>${value}</small>`).join('')}</div>
+            </div>
+            <div class="portfolio-project-detail">
+              <span>Testing</span>
+              <div>${project.testingTypes.map(value => `<small>${value}</small>`).join('')}</div>
+            </div>
+            <div class="portfolio-project-detail">
+              <span>Tools</span>
+              <div>${project.tools.map(value => `<small>${value}</small>`).join('')}</div>
+            </div>
+          </div>
+          ${project.links.length ? `
+            <div class="portfolio-project-links">
+              ${project.links.map(link => `<a href="${link.href}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>${link.label}</a>`).join('')}
+            </div>
+          ` : ''}
+        </article>
+      </div>
+    `).join('');
+
+    initScrollAnimations();
+  }
+
+  renderProjectCards();
 }
 
 function populateBugTickets(containerId) {
@@ -508,6 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
   populatePosGrid('posGrid');
   populateProcessGrid('processGrid');
   populateProjectsGrid('projectsGrid');
+  populateExperienceGrid('experienceGrid');
   populateBugTickets('bugGrid');
   populateSkills('skillsContainer');
   populateWhyGrid('whyGrid');
