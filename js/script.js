@@ -404,24 +404,28 @@ function populateToolsGrid(containerId) {
 function populatePosGrid(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
+  const carousel = initializeHorizontalCarousel({
+    viewportId: 'posViewport', previousId: 'posPrev', nextId: 'posNext',
+    currentId: 'posCurrent', totalId: 'posTotal', progressId: 'posProgress'
+  });
 
   container.innerHTML = posModulesData.map((pos, idx) => `
-    <div class="col-12 col-md-6 col-lg-3 reveal-up" style="animation-delay: ${idx * 60}ms">
-      <div class="glass-card pos-card">
+    <article class="glass-card pos-card horizontal-carousel-slide reveal-up" style="animation-delay: ${idx * 60}ms" aria-roledescription="slide" aria-label="${idx + 1} of ${posModulesData.length}: ${pos.title}">
+        <div class="pos-card-index"><span>POS DOMAIN / QA</span><strong>${String(idx + 1).padStart(2, '0')}</strong></div>
         <div class="pos-icon-header">
-          <div class="pos-icon">
-            <i class="fa-solid ${pos.icon}"></i>
-          </div>
+          <div class="pos-icon"><i class="fa-solid ${pos.icon}" aria-hidden="true"></i></div>
           <h4 class="text-white">${pos.title}</h4>
         </div>
         <p>${pos.desc}</p>
         <div class="pos-card-footer">
-          <i class="fa-solid fa-circle-check"></i>
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
           <span>Production Verified</span>
         </div>
-      </div>
-    </div>
+    </article>
   `).join('');
+
+  carousel?.update();
+  initScrollAnimations();
 }
 
 function populateProcessGrid(containerId) {
@@ -453,30 +457,33 @@ function populateExperienceGrid(containerId) {
   if (!container) return;
 
   container.innerHTML = experienceData.map((proj, idx) => `
-    <div class="col-12 col-lg-4 reveal-up" style="animation-delay: ${idx * 100}ms">
-      <article class="glass-card project-card">
-        <div class="project-badge-bar">
-          <span class="project-role-badge">${proj.role.split('—')[0].trim()}</span>
-          <span class="project-date"><i class="fa-regular fa-calendar-days me-1"></i>${proj.duration}</span>
-        </div>
-        <h3 class="text-white">${proj.company}</h3>
-        <p class="project-summary">${proj.summary}</p>
-        
-        <ul class="project-highlights">
-          ${proj.highlights.map(h => `
-            <li>
-              <i class="fa-solid fa-circle-check"></i>
-              <span>${h}</span>
-            </li>
+    <div class="career-entry reveal-up" style="animation-delay: ${idx * 100}ms">
+      <div class="career-marker" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
+      <article class="career-card" data-current="${proj.duration.includes('Present')}">
+        <header class="career-card-header">
+          <div class="career-card-title">
+            <span class="career-role">${proj.role.replace('â€”', '—')}</span>
+            <h3>${proj.company}</h3>
+          </div>
+          <div class="career-meta">
+            <span><i class="fa-regular fa-calendar-days" aria-hidden="true"></i>${proj.duration}</span>
+            <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${proj.location}</span>
+          </div>
+        </header>
+        <p class="career-summary">${proj.summary}</p>
+        <ul class="career-highlights">
+          ${proj.highlights.map(highlight => `
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>${highlight}</span></li>
           `).join('')}
         </ul>
-
-        <div class="project-pills-group">
-          <div class="pills-row mb-1">
-            ${proj.types.map(t => `<span class="pill-item">${t}</span>`).join('')}
+        <div class="career-tag-groups">
+          <div class="career-tag-group">
+            <span class="career-tag-label">Focus</span>
+            <div>${proj.types.map(type => `<span>${type}</span>`).join('')}</div>
           </div>
-          <div class="pills-row">
-            ${proj.tools.map(t => `<span class="pill-item" style="color: #818cf8; background: rgba(99,102,241,0.12);"><i class="fa-solid fa-wrench me-1" style="font-size:0.65rem;"></i>${t}</span>`).join('')}
+          <div class="career-tag-group">
+            <span class="career-tag-label">Tools</span>
+            <div>${proj.tools.map(tool => `<span>${tool}</span>`).join('')}</div>
           </div>
         </div>
       </article>
@@ -490,6 +497,10 @@ function populateProjectsGrid(containerId) {
   const container = document.getElementById(containerId);
   const filters = document.getElementById('projectFilters');
   if (!container) return;
+  const carousel = initializeHorizontalCarousel({
+    viewportId: 'projectsViewport', previousId: 'projectsPrev', nextId: 'projectsNext',
+    currentId: 'projectsCurrent', totalId: 'projectsTotal', progressId: 'projectsProgress'
+  });
 
   const availableCategories = projectFilterOrder.filter(category =>
     projectCardsData.some(project => project.categories.includes(category))
@@ -522,8 +533,7 @@ function populateProjectsGrid(containerId) {
       : projectCardsData.filter(project => project.categories.includes(activeCategory));
 
     container.innerHTML = visibleProjects.map((project, idx) => `
-      <div class="col-12 col-md-6 col-xl-4 reveal-up" style="animation-delay: ${idx * 70}ms">
-        <article class="glass-card portfolio-project-card">
+      <article class="glass-card portfolio-project-card horizontal-carousel-slide reveal-up" style="animation-delay: ${idx * 70}ms" aria-roledescription="slide" aria-label="${idx + 1} of ${visibleProjects.length}: ${project.name}">
           <div class="portfolio-project-top">
             <div class="portfolio-project-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
             <div class="portfolio-project-categories">
@@ -555,14 +565,128 @@ function populateProjectsGrid(containerId) {
               ${project.links.map(link => `<a href="${link.href}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>${link.label}</a>`).join('')}
             </div>
           ` : ''}
-        </article>
-      </div>
+      </article>
     `).join('');
 
+    if (carousel) {
+      carousel.viewport.scrollLeft = 0;
+      carousel.update();
+    }
     initScrollAnimations();
   }
 
   renderProjectCards();
+}
+
+function initializeHorizontalCarousel({ viewportId, previousId, nextId, currentId, totalId, progressId }) {
+  const viewport = document.getElementById(viewportId);
+  const previousButton = document.getElementById(previousId);
+  const nextButton = document.getElementById(nextId);
+  const currentCount = document.getElementById(currentId);
+  const totalCount = document.getElementById(totalId);
+  const progressBar = document.getElementById(progressId);
+  if (!viewport) return null;
+
+  const track = viewport.querySelector('.horizontal-carousel-track');
+  const getSlides = () => [...track.querySelectorAll('.horizontal-carousel-slide')];
+
+  function update() {
+    const slides = getSlides();
+    const total = slides.length;
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const scrollProgress = maxScroll ? Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll)) : 0;
+    const current = total ? Math.min(total, Math.round(scrollProgress * Math.max(0, total - 1)) + 1) : 0;
+    const viewportBounds = viewport.getBoundingClientRect();
+    const viewportCenter = viewportBounds.left + viewportBounds.width / 2;
+    let closestDistance = Infinity;
+    let activeSlide = null;
+
+    slides.forEach((slide, index) => {
+      const bounds = slide.getBoundingClientRect();
+      const distance = (bounds.left + bounds.width / 2 - viewportCenter) / Math.max(bounds.width, 1);
+      const limitedDistance = Math.max(-2.2, Math.min(2.2, distance));
+      const distanceFromCenter = Math.abs(limitedDistance);
+      const yaw = Math.max(-15, Math.min(15, -limitedDistance * 10));
+      const depth = Math.round(28 - Math.min(distanceFromCenter, 2) * 34);
+      const scale = Math.max(0.91, 1 - Math.min(distanceFromCenter, 2) * 0.035);
+
+      slide.style.setProperty('--carousel-yaw', `${yaw.toFixed(1)}deg`);
+      slide.style.setProperty('--carousel-depth', `${depth}px`);
+      slide.style.setProperty('--carousel-scale', scale.toFixed(3));
+      slide.style.setProperty('--carousel-opacity', Math.max(0.58, 1 - distanceFromCenter * 0.16).toFixed(2));
+      if (distanceFromCenter < closestDistance) {
+        closestDistance = distanceFromCenter;
+        activeSlide = slide;
+      }
+    });
+    slides.forEach(slide => slide.classList.toggle('is-active', slide === activeSlide));
+
+    if (currentCount) currentCount.textContent = String(current).padStart(2, '0');
+    if (totalCount) totalCount.textContent = String(total).padStart(2, '0');
+    if (progressBar) progressBar.style.transform = `scaleX(${total > 1 ? Math.max(0.12, scrollProgress) : 1})`;
+    if (previousButton) previousButton.disabled = viewport.scrollLeft <= 2;
+    if (nextButton) nextButton.disabled = viewport.scrollLeft >= maxScroll - 2;
+  }
+
+  function move(direction) {
+    const slide = getSlides()[0];
+    if (!slide) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+    if (!reduceMotion) {
+      viewport.classList.remove('is-moving-forward', 'is-moving-backward');
+      void viewport.offsetWidth;
+      viewport.classList.add(direction > 0 ? 'is-moving-forward' : 'is-moving-backward');
+      window.clearTimeout(viewport.carouselMotionTimer);
+      viewport.carouselMotionTimer = window.setTimeout(() => {
+        viewport.classList.remove('is-moving-forward', 'is-moving-backward');
+      }, 600);
+    }
+    viewport.scrollBy({ left: direction * (slide.getBoundingClientRect().width + gap), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  if (!viewport.dataset.carouselReady) {
+    viewport.addEventListener('scroll', update, { passive: true });
+    viewport.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    viewport.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a, button')) return;
+      dragStartX = event.clientX;
+      dragStartScroll = viewport.scrollLeft;
+      viewport.classList.add('is-dragging');
+      viewport.setPointerCapture(event.pointerId);
+    });
+    viewport.addEventListener('pointermove', event => {
+      if (viewport.classList.contains('is-dragging')) {
+        viewport.scrollLeft = dragStartScroll - (event.clientX - dragStartX);
+      }
+    });
+    const stopDragging = () => viewport.classList.remove('is-dragging');
+    viewport.addEventListener('pointerup', stopDragging);
+    viewport.addEventListener('pointercancel', stopDragging);
+    viewport.addEventListener('lostpointercapture', stopDragging);
+    window.addEventListener('resize', update);
+    viewport.dataset.carouselReady = 'true';
+  }
+
+  if (previousButton && !previousButton.dataset.carouselReady) {
+    previousButton.addEventListener('click', () => move(-1));
+    previousButton.dataset.carouselReady = 'true';
+  }
+  if (nextButton && !nextButton.dataset.carouselReady) {
+    nextButton.addEventListener('click', () => move(1));
+    nextButton.dataset.carouselReady = 'true';
+  }
+
+  update();
+  return { viewport, update };
 }
 
 function populateBugTickets(containerId) {
@@ -620,16 +744,17 @@ function populateSkills(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  container.innerHTML = skillsData.map(s => `
-    <div class="skill-bar-wrapper">
-      <div class="skill-info">
-        <span class="skill-name"><i class="fa-solid fa-check text-success me-2"></i>${s.name}</span>
-        <span class="skill-percent">${s.pct}%</span>
+  container.innerHTML = skillsData.map((s, idx) => `
+    <article class="skill-entry" role="listitem">
+      <div class="skill-entry-heading">
+        <span class="skill-index" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>
+        <h3 class="skill-name">${s.name}</h3>
+        <span class="skill-percent" aria-label="${s.pct}% self-assessed">${s.pct}<small>%</small></span>
       </div>
-      <div class="skill-track">
+      <div class="skill-track" role="progressbar" aria-label="${s.name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}">
         <div class="skill-progress" data-width="${s.pct}%"></div>
       </div>
-    </div>
+    </article>
   `).join('');
 }
 
@@ -638,16 +763,17 @@ function populateWhyGrid(containerId) {
   if (!container) return;
 
   container.innerHTML = whyPointsData.map((item, idx) => `
-    <div class="col-12 col-md-6 reveal-up" style="animation-delay: ${idx * 60}ms">
-      <div class="glass-card why-card">
-        <div class="why-icon-box">
-          <i class="fa-solid ${item.icon}"></i>
-        </div>
-        <div>
-          <h4 class="text-white">${item.title}</h4>
+    <div class="col-12 col-lg-6 reveal-up" style="animation-delay: ${idx * 60}ms">
+      <article class="value-item">
+        <span class="value-item-number">${String(idx + 1).padStart(2, '0')}</span>
+        <div class="value-item-content">
+          <div class="value-item-heading">
+            <span class="value-item-icon" aria-hidden="true"><i class="fa-solid ${item.icon}"></i></span>
+            <h3>${item.title}</h3>
+          </div>
           <p>${item.desc}</p>
         </div>
-      </div>
+      </article>
     </div>
   `).join('');
 }
