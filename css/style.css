@@ -1349,6 +1349,9 @@ section { position: relative; padding: var(--section-pad) 0 !important; }
 .btn-glass.btn-lg { min-height: 50px; padding: 0.8rem 1.45rem; font-size: 0.98rem; }
 
 .form-control-custom {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   background: rgba(255, 255, 255, 0.04);
   border: 1.5px solid rgba(255, 255, 255, 0.12);
   color: #ffffff;
@@ -1463,6 +1466,12 @@ select.form-control-custom option {
   margin-bottom: 0.85rem;
   color: var(--text-main);
 }
+.contact-info-card > div:last-child {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.contact-info-card strong { overflow-wrap: anywhere; }
 .contact-info-card:hover {
   background: rgba(132, 147, 226, 0.08);
   border-color: rgba(132, 147, 226, 0.35);
@@ -2461,10 +2470,11 @@ a:hover { color: #bdc6fb; }
 /* QA Console Styles */
 .qa-console-card {
   position: absolute;
-  right: 50%;
+  left: 50%;
+  right: auto;
   bottom: -58px;
   width: min(220px, 68vw);
-  transform: translateX(50%);
+  transform: translateX(-50%);
   padding: 12px;
   border-radius: 14px;
   text-align: left;
@@ -2536,8 +2546,8 @@ a:hover { color: #bdc6fb; }
 }
 
 @keyframes qaConsoleFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
 }
 @keyframes qaSpin { to { transform: rotate(360deg); } }
 @keyframes qaBlink { 50% { opacity: 0.45; } }
