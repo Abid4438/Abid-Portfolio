@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261228-intake-wizard" />
+  <link rel="stylesheet" href="css/style.css?v=20261228-about-redesign" />
 </head>
 <body>
 
@@ -175,99 +175,87 @@
 </section>
 
 <!-- About Section -->
-<section id="about" aria-label="About Me">
+<section id="about" class="about-section" aria-label="About Me">
   <div class="container">
-    <div class="section-header text-center reveal-up">
-      <span class="section-tag"><i class="fa-solid fa-user"></i> Professional Background</span>
-      <h2 class="display-6 fw-bold">Engineering-Backed Quality Assurance</h2>
-      <p class="text-white-75">I bring hands-on QA across live POS products, ecommerce, web applications, and APIs, backed by an ASP.NET Core development background.</p>
+    <div class="about-section-heading reveal-up">
+      <div class="about-heading-title">
+        <span class="section-tag"><i class="fa-solid fa-user" aria-hidden="true"></i> Professional Background</span>
+        <h2>Engineering-Backed <span class="text-gradient">Quality Assurance</span></h2>
+      </div>
+      <p>I bring hands-on QA across live POS products, ecommerce, web applications, and APIs, backed by an ASP.NET Core development background.</p>
     </div>
 
-    <div class="row g-4 align-items-stretch">
-      <!-- Left Card: Philosophy & Methodology -->
-      <div class="col-lg-7 reveal-up">
-        <div class="glass-card about-card">
-          <div class="about-header-icon">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <span class="text-gradient fw-bold text-uppercase tracking-wider small">Quality-First Mindset</span>
-          <h3 class="h4 fw-bold mt-1 mb-3 text-white">QA Engineer with Deep Developer Empathy</h3>
-          <p class="text-muted mb-4">
-            With 3+ years in software, I have tested live international restaurant and retail POS systems, a team-management web app, and a restaurant drink-pairing recommendation engine. My ASP.NET Core background helps me investigate root causes and work closely with developers.
-          </p>
+    <div class="about-layout">
+      <article class="about-story-panel reveal-up">
+        <div class="about-story-topline">
+          <span class="about-eyebrow"><span>01</span> QUALITY-FIRST MINDSET</span>
+          <span class="about-story-mark" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+        </div>
 
-          <div class="mb-4">
-            <div class="about-check-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <div><strong class="text-white">Ecommerce &amp; POS Workflows:</strong> From online ordering through POS management, including cart, checkout, payments, discounts, inventory, and order handling.</div>
-            </div>
-            <div class="about-check-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <div><strong class="text-white">End-to-End QA:</strong> Functional, regression, smoke, sanity, exploratory, UAT, and end-to-end testing.</div>
-            </div>
-            <div class="about-check-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <div><strong class="text-white">API &amp; Defect Analysis:</strong> Postman, Chrome DevTools, VS Code Debugger, Redmine, and Jira.</div>
-            </div>
-          </div>
+        <h3>QA Engineer with <span>Deep Developer Empathy</span></h3>
+        <p class="about-story-copy">With 3+ years in software, I have tested live international restaurant and retail POS systems, a team-management web app, and a restaurant drink-pairing recommendation engine. My ASP.NET Core background helps me investigate root causes and work closely with developers.</p>
 
-          <div class="d-flex flex-wrap gap-2">
-            <span class="badge-glass">Manual QA</span>
-            <span class="badge-glass">Ecommerce &amp; POS</span>
-            <span class="badge-glass">API Testing</span>
-            <span class="badge-glass">Cross-Platform QA</span>
-            <span class="badge-glass">Agile / Scrum</span>
+        <div class="about-capabilities" aria-label="Quality assurance capabilities">
+          <div class="about-capability">
+            <span class="about-capability-icon" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span>
+            <div><h4>Ecommerce &amp; POS workflows</h4><p>Online ordering through POS management: carts, checkout, payments, discounts, inventory, and orders.</p></div>
+          </div>
+          <div class="about-capability">
+            <span class="about-capability-icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span>
+            <div><h4>End-to-end QA</h4><p>Functional, regression, smoke, sanity, exploratory, UAT, and end-to-end testing.</p></div>
+          </div>
+          <div class="about-capability">
+            <span class="about-capability-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+            <div><h4>API &amp; defect analysis</h4><p>Postman, Chrome DevTools, VS Code Debugger, Redmine, and Jira.</p></div>
           </div>
         </div>
-      </div>
 
-      <!-- Right Card: Live Product Coverage -->
-      <div class="col-lg-5 reveal-up">
-        <div class="glass-card about-card d-flex flex-column justify-content-center">
-          <span class="text-gradient-cyan fw-bold text-uppercase tracking-wider small mb-1">Live Systems Tested</span>
-          <h3 class="h4 fw-bold text-white mb-4">Products &amp; Architecture Coverage</h3>
+        <div class="about-tags" aria-label="Key areas">
+          <span>Manual QA</span><span>Ecommerce &amp; POS</span><span>API Testing</span><span>Cross-Platform QA</span><span>Agile / Scrum</span>
+        </div>
+      </article>
 
-          <div class="coverage-item-card">
-            <div class="coverage-icon-box">
-              <i class="fa-solid fa-cash-register"></i>
-            </div>
-            <div>
-              <strong class="text-white d-block">Foodnerd &amp; Howmuch</strong>
-              <small class="text-muted">Restaurant and retail point-of-sale systems</small>
-            </div>
+      <aside class="about-coverage-panel reveal-up" aria-label="Products and platforms tested">
+        <div class="about-coverage-heading">
+          <span class="about-eyebrow"><span>02</span> HANDS-ON COVERAGE</span>
+          <h3>Products &amp; platforms</h3>
+          <p>QA coverage across live products and a hands-on ecommerce project, from core workflows to the platforms they run on.</p>
+        </div>
+
+        <div class="about-coverage-list">
+          <div class="about-coverage-item coverage-item-card">
+            <span class="about-coverage-number">01</span>
+            <span class="about-coverage-icon" aria-hidden="true"><i class="fa-solid fa-cash-register"></i></span>
+            <div><strong>Foodnerd &amp; Howmuch</strong><small>Restaurant and retail POS: ordering, checkout, payments, inventory, and order management</small></div>
           </div>
-
-          <div class="coverage-item-card">
-            <div class="coverage-icon-box">
-              <i class="fa-solid fa-users"></i>
-            </div>
-            <div>
-              <strong class="text-white d-block">Fruitfull</strong>
-              <small class="text-muted">Team-management web application</small>
-            </div>
+          <div class="about-coverage-item coverage-item-card">
+            <span class="about-coverage-number">02</span>
+            <span class="about-coverage-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+            <div><strong>Fruitfull</strong><small>Team-management web application</small></div>
           </div>
-
-          <div class="coverage-item-card">
-            <div class="coverage-icon-box">
-              <i class="fa-solid fa-desktop"></i>
-            </div>
-            <div>
-              <strong class="text-white d-block">Restaurant Pairing Engine</strong>
-              <small class="text-muted">Drink recommendations to complement food orders</small>
-            </div>
+          <div class="about-coverage-item coverage-item-card">
+            <span class="about-coverage-number">03</span>
+            <span class="about-coverage-icon" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
+            <div><strong>Restaurant Pairing Engine</strong><small>Drink recommendations alongside food orders</small></div>
           </div>
-
-          <div class="coverage-item-card mb-0">
-            <div class="coverage-icon-box">
-              <i class="fa-solid fa-globe"></i>
-            </div>
-            <div>
-              <strong class="text-white d-block">Platform Coverage</strong>
-              <small class="text-muted">Electron desktop on Windows/macOS, Android, iOS, and web</small>
-            </div>
+          <div class="about-coverage-item coverage-item-card">
+            <span class="about-coverage-number">04</span>
+            <span class="about-coverage-icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
+            <div><strong>MOSS ecommerce project</strong><small>Web storefront and admin console; 99-case manual suite for cart, promotions, checkout, and admin workflows</small></div>
+          </div>
+          <div class="about-coverage-item coverage-item-card">
+            <span class="about-coverage-number">05</span>
+            <span class="about-coverage-icon" aria-hidden="true"><i class="fa-solid fa-laptop"></i></span>
+            <div><strong>Platforms covered</strong><small>Electron desktop on Windows and macOS, native Android and iOS apps, and web browsers</small></div>
           </div>
         </div>
-      </div>
+
+        <div class="about-engineering-note">
+          <span class="about-engineering-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+          <div><span>Engineering foundation</span><strong>ASP.NET Core development</strong></div>
+          <i class="fa-solid fa-arrow-right about-engineering-arrow" aria-hidden="true"></i>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
@@ -303,7 +291,7 @@
     </div>
 
     <!-- Tools Grid (Pre-rendered) -->
-    <div class="row g-4" id="toolsGrid">
+    <div class="tool-directory-grid" id="toolsGrid">
       <!-- Cards rendered from toolsData in js/script.js -->
     </div>
   </div>
@@ -338,6 +326,28 @@
     </div>
   </div>
 </section>
+
+<dialog class="project-details-dialog" id="projectDetailsDialog" aria-labelledby="projectDialogTitle">
+  <div class="project-details-dialog-content">
+    <button class="project-details-dialog-close" type="button" data-project-dialog-close aria-label="Close project details">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <span class="section-tag" data-project-dialog-category></span>
+    <h2 id="projectDialogTitle" data-project-dialog-title></h2>
+    <p class="project-dialog-summary" data-project-dialog-summary></p>
+    <div class="project-dialog-role">
+      <span>My role</span>
+      <strong data-project-dialog-role></strong>
+    </div>
+    <div class="project-dialog-sections" data-project-dialog-sections></div>
+    <div class="project-dialog-meta">
+      <div><h3>Platforms</h3><p data-project-dialog-platforms></p></div>
+      <div><h3>Testing</h3><p data-project-dialog-testing></p></div>
+      <div><h3>Tools &amp; stack</h3><p data-project-dialog-tools></p></div>
+    </div>
+    <div class="project-dialog-links" data-project-dialog-links></div>
+  </div>
+</dialog>
 
 <!-- POS Testing Specialization Section -->
 <section id="pos" aria-label="POS Specialization">
@@ -403,119 +413,8 @@
     </div>
 
     <!-- Bug Tickets Grid (Pre-rendered) -->
-    <div class="row g-4" id="bugGrid">
-      <div class="col-12 col-lg-4 reveal-up">
-        <article class="bug-ticket-card" data-bug-id="BUG-104">
-          <button class="bug-ticket-header" type="button" onclick="toggleBugTicket(this)" aria-expanded="false">
-            <div class="bug-header-left">
-              <div class="bug-meta-row">
-                <span class="bug-id-tag">BUG-104</span>
-                <span class="severity-pill severity-critical">Critical</span>
-              </div>
-              <h4 class="bug-title-text">POS Offline Split-Payment Calculation &amp; Sync Discrepancy</h4>
-              <small class="text-muted"><i class="fa-solid fa-desktop me-1"></i>Electron Desktop POS v2.4 / Windows 11</small>
-            </div>
-            <div class="bug-chevron-icon"><i class="fa-solid fa-chevron-down"></i></div>
-          </button>
-          <div class="bug-ticket-body">
-            <div class="bug-detail-grid">
-              <div class="bug-detail-box">
-                <h5><i class="fa-solid fa-circle-xmark text-danger me-1"></i> Actual Defect</h5>
-                <p>When splitting payment 50/50 between Cash and Card while offline, the sync queue failed to reconcile total amount on reconnect, leading to a balance mismatch in the EOD register.</p>
-              </div>
-              <div class="bug-detail-box">
-                <h5><i class="fa-solid fa-circle-check text-success me-1"></i> Expected Behavior</h5>
-                <p>Split payment transactions created offline must accurately store both split segments and reconcile correctly upon internet reconnection.</p>
-              </div>
-            </div>
-            <div class="bug-steps-box mb-2">
-              <h5><i class="fa-solid fa-list-ol me-1"></i> Reproduction Steps</h5>
-              <pre>1. Launch POS in Offline Mode.
-2. Create an order with 3 items totaling $100.
-3. Select Split Payment: $50 Cash, $50 Card.
-4. Complete order and re-enable network connection.
-5. Check EOD shift summary report.</pre>
-            </div>
-            <div class="p-2 rounded" style="background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); font-size:0.8rem;">
-              <strong class="text-primary-light"><i class="fa-solid fa-lightbulb me-1"></i> QA Root-Cause Note:</strong> JSON transaction payload was overwriting split payment sub-objects when queuing offline storage in IndexedDB.
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="col-12 col-lg-4 reveal-up">
-        <article class="bug-ticket-card" data-bug-id="BUG-102">
-          <button class="bug-ticket-header" type="button" onclick="toggleBugTicket(this)" aria-expanded="false">
-            <div class="bug-header-left">
-              <div class="bug-meta-row">
-                <span class="bug-id-tag">BUG-102</span>
-                <span class="severity-pill severity-high">High</span>
-              </div>
-              <h4 class="bug-title-text">Thermal Receipt Print Queue Hanging on UTF-8 Characters</h4>
-              <small class="text-muted"><i class="fa-solid fa-desktop me-1"></i>EPSON TM-T88VI / USB Thermal Printer</small>
-            </div>
-            <div class="bug-chevron-icon"><i class="fa-solid fa-chevron-down"></i></div>
-          </button>
-          <div class="bug-ticket-body">
-            <div class="bug-detail-grid">
-              <div class="bug-detail-box">
-                <h5><i class="fa-solid fa-circle-xmark text-danger me-1"></i> Actual Defect</h5>
-                <p>Receipt printing hung indefinitely when customer names contained non-ASCII characters or emojis, locking subsequent print jobs.</p>
-              </div>
-              <div class="bug-detail-box">
-                <h5><i class="fa-solid fa-circle-check text-success me-1"></i> Expected Behavior</h5>
-                <p>Printer driver module should sanitize or correctly encode UTF-8 bytes to ESC/POS format without freezing the queue.</p>
-              </div>
-            </div>
-            <div class="bug-steps-box mb-2">
-              <h5><i class="fa-solid fa-list-ol me-1"></i> Reproduction Steps</h5>
-              <pre>1. Place order with special character notes: "Table 5 — Spécial".
-2. Trigger Print Receipt command.
-3. Observe printer status in task manager.</pre>
-            </div>
-            <div class="p-2 rounded" style="background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); font-size:0.8rem;">
-              <strong class="text-primary-light"><i class="fa-solid fa-lightbulb me-1"></i> QA Root-Cause Note:</strong> Raw socket byte stream was not handling multi-byte UTF-8 string encoding offsets properly.
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="col-12 col-lg-4 reveal-up">
-        <article class="bug-ticket-card" data-bug-id="BUG-098">
-          <button class="bug-ticket-header" type="button" onclick="toggleBugTicket(this)" aria-expanded="false">
-            <div class="bug-header-left">
-              <div class="bug-meta-row">
-                <span class="bug-id-tag">BUG-098</span>
-                <span class="severity-pill severity-medium">Medium</span>
-              </div>
-              <h4 class="bug-title-text">API Auth Token Expiration Resulting in Silent Cart Reset</h4>
-              <small class="text-muted"><i class="fa-solid fa-desktop me-1"></i>Web Application / Chrome &amp; Safari</small>
-            </div>
-            <div class="bug-chevron-icon"><i class="fa-solid fa-chevron-down"></i></div>
-          </button>
-          <div class="bug-ticket-body">
-            <div class="bug-detail-grid">
-              <div class="bug-detail-box">
-                <h5><i class="fa-solid fa-circle-xmark text-danger me-1"></i> Actual Defect</h5>
-                <p>When JWT access token expired during checkout form completion, submitting the form redirected to login and wiped user form state without warning.</p>
-              </div>
-              <div class="bug-detail-box">
-                <h5><i class="fa-solid fa-circle-check text-success me-1"></i> Expected Behavior</h5>
-                <p>Silent refresh token should seamlessly renew session in background or preserve user draft cart state upon re-login.</p>
-              </div>
-            </div>
-            <div class="bug-steps-box mb-2">
-              <h5><i class="fa-solid fa-list-ol me-1"></i> Reproduction Steps</h5>
-              <pre>1. Add items to cart and wait 15 minutes for token expiry.
-2. Click "Proceed to Checkout".
-3. Observe auth interceptor behavior.</pre>
-            </div>
-            <div class="p-2 rounded" style="background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); font-size:0.8rem;">
-              <strong class="text-primary-light"><i class="fa-solid fa-lightbulb me-1"></i> QA Root-Cause Note:</strong> Axios response interceptor lacked automatic 401 refresh token retry logic.
-            </div>
-          </div>
-        </article>
-      </div>
+    <div class="bug-report-grid" id="bugGrid" aria-label="Bug report examples">
+      <!-- Rendered from bugTicketsData in js/script.js -->
     </div>
   </div>
 </section>
@@ -819,6 +718,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- Custom Script -->
-<script src="js/script.js?v=20261228-intake-wizard"></script>
+<script src="js/script.js?v=20261228-bug-report-design-v1"></script>
 </body>
 </html>

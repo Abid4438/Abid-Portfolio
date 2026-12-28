@@ -122,6 +122,33 @@ const toolsData = [
   { icon: 'fa-laptop-code', name: 'Web Technologies', cat: 'Development', desc: 'JavaScript, C++, SQL, HTML/CSS, SQL Server, MVC, Bootstrap, and jQuery' }
 ];
 
+const toolGroupsData = [
+  {
+    label: 'Testing & Inspection',
+    icon: 'fa-magnifying-glass-chart',
+    description: 'API checks, browser debugging, and basic load testing.',
+    tools: ['Postman', 'Chrome DevTools', 'VS Code Debugger', 'JMeter']
+  },
+  {
+    label: 'Defect Tracking',
+    icon: 'fa-bug',
+    description: 'Log, prioritize, and follow defects through their lifecycle.',
+    tools: ['Jira', 'Redmine']
+  },
+  {
+    label: 'Documentation & Data',
+    icon: 'fa-clipboard-list',
+    description: 'Keep QA records clear and verify application data.',
+    tools: ['MS Excel', 'MS Word', 'SQL / Databases']
+  },
+  {
+    label: 'Development & Workflow',
+    icon: 'fa-code',
+    description: 'Web and backend technologies, source control, and AI-assisted QA.',
+    tools: ['C# / ASP.NET Core', 'Git & GitHub', 'AI-Augmented QA', 'React / TypeScript', 'Web Technologies']
+  }
+];
+
 const posModulesData = [
   { icon: 'fa-globe', title: 'Online Ordering & Cart', desc: 'Validate customer-facing ordering journeys, customer accounts, cart behavior, and the handoff into POS order management.' },
   { icon: 'fa-credit-card', title: 'Checkout & Payments', desc: 'Test checkout steps and payment behavior as part of complete ecommerce and POS order flows.' },
@@ -226,47 +253,116 @@ const experienceData = [
 
 const projectCardsData = [
   {
+    id: 'moss',
+    name: 'MOSS',
+    featured: true,
+    categories: ['Web Apps', 'Development'],
+    role: 'Developer and manual test-suite author',
+    platforms: ['Web'],
+    testingTypes: ['99-case manual test suite', 'Cart & promo rules', 'Checkout validation', 'Admin workflows', 'Cross-browser', 'Accessibility', 'Performance'],
+    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'Zod', 'React Hook Form'],
+    preview: { platforms: 'Web', testing: '99-case manual suite', tools: 'React / TypeScript / Vite' },
+    description: 'Built an ecommerce web app with a customer storefront and admin console. The storefront supports product discovery, cart and promo codes, simulated checkout, order tracking, wishlists, and customer accounts.',
+    detailSections: [
+      {
+        title: 'Customer storefront',
+        description: 'Product catalog with search, filtering, and sorting; product details; cart and promo codes; delivery options with simulated payments; order tracking; wishlist; and customer accounts.'
+      },
+      {
+        title: 'Admin console',
+        description: 'Manage products, categories, orders, inventory, discounts, review moderation, and store settings.'
+      },
+      {
+        title: 'QA coverage',
+        description: 'A 99-case manual suite covering cart and promotion rules, checkout validation, and admin workflows, plus cross-browser, accessibility, and performance checks.'
+      },
+      {
+        title: 'Architecture',
+        description: 'Includes a service layer designed to be Magento 2-ready.'
+      }
+    ],
+    links: [
+      { label: 'Live site', href: 'https://buyfrommoss.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/Abid4438/E-comm-Website' }
+    ]
+  },
+  {
+    id: 'foodnerd',
     name: 'Foodnerd',
     categories: ['POS Systems', 'Desktop & Mobile'],
     role: 'Software Test Engineer (QA)',
     platforms: ['Electron desktop (Windows/macOS)', 'Android', 'iOS', 'Web'],
     testingTypes: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'End-to-End', 'Cross-platform / Cross-browser'],
     tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code Debugger'],
-    description: 'Manual QA of a POS system, including end-to-end ordering, checkout, payments, inventory, and order-management workflows.',
+    preview: { platforms: 'Desktop / Mobile / Web', testing: 'Functional / Regression / UAT', tools: 'Postman / Redmine / DevTools' },
+    description: 'Manual QA of a point-of-sale system across ordering, checkout, payments, inventory, and order management.',
+    detailSections: [
+      {
+        title: 'POS workflows',
+        description: 'Validated end-to-end ordering, checkout and payment flows, inventory updates, and order management, including thermal printing and offline sync.'
+      },
+      {
+        title: 'Platforms',
+        description: 'Electron desktop on Windows and macOS, Android, iOS, and web.'
+      },
+      {
+        title: 'QA coverage',
+        description: 'Functional, regression, smoke, sanity, exploratory, UAT, end-to-end, cross-platform, and cross-browser testing.'
+      }
+    ],
     links: []
   },
   {
+    id: 'howmuch',
     name: 'Howmuch',
     categories: ['POS Systems', 'Desktop & Mobile'],
     role: 'Software Test Engineer (QA)',
     platforms: ['Electron desktop (Windows/macOS)', 'Android', 'iOS', 'Web'],
     testingTypes: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'End-to-End', 'Cross-platform / Cross-browser'],
     tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code Debugger'],
-    description: 'Manual QA of a POS system, including end-to-end ordering, checkout, payments, inventory, and order-management workflows.',
+    preview: { platforms: 'Desktop / Mobile / Web', testing: 'Functional / Regression / UAT', tools: 'Postman / Redmine / DevTools' },
+    description: 'Manual QA of a point-of-sale system across ordering, checkout, payments, inventory, and order management.',
+    detailSections: [
+      {
+        title: 'POS workflows',
+        description: 'Validated end-to-end ordering, checkout and payment flows, inventory updates, and order management, including thermal printing and offline sync.'
+      },
+      {
+        title: 'Platforms',
+        description: 'Electron desktop on Windows and macOS, Android, iOS, and web.'
+      },
+      {
+        title: 'QA coverage',
+        description: 'Functional, regression, smoke, sanity, exploratory, UAT, end-to-end, cross-platform, and cross-browser testing.'
+      }
+    ],
     links: []
   },
   {
+    id: 'fruitfull',
     name: 'Fruitfull',
     categories: ['Web Apps'],
     role: 'Software Test Engineer (QA)',
     platforms: ['Web'],
     testingTypes: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'End-to-End', 'Cross-platform / Cross-browser'],
     tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code Debugger'],
+    preview: { platforms: 'Web', testing: 'Functional / Regression / UAT', tools: 'Postman / Redmine / DevTools' },
     description: 'Manual QA of a team-management web application, validating new features and cross-browser behaviour.',
+    detailSections: [
+      {
+        title: 'Product scope',
+        description: 'Validated new features and key workflows in a team-management web application.'
+      },
+      {
+        title: 'QA coverage',
+        description: 'Functional, regression, smoke, sanity, exploratory, UAT, end-to-end, and cross-browser checks.'
+      },
+      {
+        title: 'Tools',
+        description: 'Postman, Redmine, Chrome DevTools, and VS Code Debugger.'
+      }
+    ],
     links: []
-  },
-  {
-    name: 'MOSS',
-    categories: ['Web Apps', 'Development'],
-    role: 'Developer and manual test-suite author',
-    platforms: ['Web'],
-    testingTypes: ['Manual test suite (99 cases)', 'Cart and promo rules', 'Checkout validation', 'Admin workflows', 'Cross-browser', 'Accessibility', 'Performance'],
-    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'Zod', 'React Hook Form'],
-    description: 'Ecommerce storefront and admin console with product discovery, cart and promo codes, checkout, order tracking, inventory, and customer accounts.',
-    links: [
-      { label: 'Live site', href: 'https://buyfrommoss.vercel.app/' },
-      { label: 'GitHub', href: 'https://github.com/Abid4438/E-comm-Website' }
-    ]
   }
 ];
 
@@ -386,18 +482,39 @@ function populateToolsGrid(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  container.innerHTML = toolsData.map((tool, idx) => `
-    <div class="col-6 col-md-4 col-lg-3 reveal-up" style="animation-delay: ${idx * 50}ms">
-      <div class="glass-card tool-card">
-        <div class="tool-icon-wrapper">
-          <i class="fa-solid ${tool.icon}"></i>
-        </div>
-        <h4 class="text-white">${tool.name}</h4>
-        <p class="mb-2">${tool.desc}</p>
-        <span class="tool-badge">${tool.cat}</span>
-      </div>
-    </div>
-  `).join('');
+  container.innerHTML = toolGroupsData.map((group, idx) => {
+    const groupTools = group.tools
+      .map(name => toolsData.find(tool => tool.name === name))
+      .filter(Boolean);
+
+    return `
+      <article class="tool-directory-group reveal-up" style="animation-delay: ${idx * 70}ms">
+        <header class="tool-directory-header">
+          <div class="tool-directory-icon"><i class="fa-solid ${group.icon}" aria-hidden="true"></i></div>
+          <div class="tool-directory-heading">
+            <span>AREA ${String(idx + 1).padStart(2, '0')}</span>
+            <h3>${group.label}</h3>
+          </div>
+          <span class="tool-directory-count">${String(groupTools.length).padStart(2, '0')} tools</span>
+        </header>
+        <p class="tool-directory-description">${group.description}</p>
+        <ul class="tool-directory-list">
+          ${groupTools.map(tool => `
+            <li class="tool-directory-item">
+              <span class="tool-directory-entry-icon"><i class="fa-solid ${tool.icon}" aria-hidden="true"></i></span>
+              <div class="tool-directory-entry-copy">
+                <div class="tool-directory-entry-heading">
+                  <h4>${tool.name}</h4>
+                  <span class="tool-directory-label">${tool.cat}</span>
+                </div>
+                <p>${tool.desc}</p>
+              </div>
+            </li>
+          `).join('')}
+        </ul>
+      </article>
+    `;
+  }).join('');
 }
 
 function populatePosGrid(containerId) {
@@ -532,9 +649,9 @@ function populateProjectsGrid(containerId) {
       : projectCardsData.filter(project => project.categories.includes(activeCategory));
 
     container.innerHTML = visibleProjects.map((project, idx) => `
-      <article class="glass-card portfolio-project-card horizontal-carousel-slide reveal-up" style="animation-delay: ${idx * 70}ms" aria-roledescription="slide" aria-label="${idx + 1} of ${visibleProjects.length}: ${project.name}">
+      <article class="glass-card portfolio-project-card horizontal-carousel-slide reveal-up${project.featured ? ' is-featured' : ''}" style="animation-delay: ${idx * 70}ms" aria-roledescription="slide" aria-label="${idx + 1} of ${visibleProjects.length}: ${project.name}${project.featured ? ', featured project' : ''}">
           <div class="portfolio-project-top">
-            <div class="portfolio-project-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+            <div class="portfolio-project-icon"><i class="fa-solid ${project.featured ? 'fa-star' : 'fa-cubes-stacked'}"></i></div>
             <div class="portfolio-project-categories">
               ${project.categories.map(category => `<span>${category}</span>`).join('')}
             </div>
@@ -548,22 +665,20 @@ function populateProjectsGrid(containerId) {
           <div class="portfolio-project-details">
             <div class="portfolio-project-detail">
               <span>Platforms</span>
-              <div>${project.platforms.map(value => `<small>${value}</small>`).join('')}</div>
+              <small title="${project.platforms.join(', ')}">${project.preview.platforms}</small>
             </div>
             <div class="portfolio-project-detail">
               <span>Testing</span>
-              <div>${project.testingTypes.map(value => `<small>${value}</small>`).join('')}</div>
+              <small title="${project.testingTypes.join(', ')}">${project.preview.testing}</small>
             </div>
             <div class="portfolio-project-detail">
               <span>Tools</span>
-              <div>${project.tools.map(value => `<small>${value}</small>`).join('')}</div>
+              <small title="${project.tools.join(', ')}">${project.preview.tools}</small>
             </div>
           </div>
-          ${project.links.length ? `
-            <div class="portfolio-project-links">
-              ${project.links.map(link => `<a href="${link.href}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>${link.label}</a>`).join('')}
-            </div>
-          ` : ''}
+          <button class="portfolio-project-open-details" type="button" data-project-details="${project.id}" aria-label="View details for ${project.name}">
+            View project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
       </article>
     `).join('');
 
@@ -572,6 +687,47 @@ function populateProjectsGrid(containerId) {
       carousel.update();
     }
     initScrollAnimations();
+  }
+
+  const dialog = document.getElementById('projectDetailsDialog');
+  if (dialog) {
+    const closeButton = dialog.querySelector('[data-project-dialog-close]');
+    const dialogSections = dialog.querySelector('[data-project-dialog-sections]');
+    const dialogLinks = dialog.querySelector('[data-project-dialog-links]');
+
+    container.addEventListener('click', event => {
+      const trigger = event.target.closest('[data-project-details]');
+      if (!trigger) return;
+
+      const project = projectCardsData.find(item => item.id === trigger.dataset.projectDetails);
+      if (!project) return;
+
+      dialog.querySelector('[data-project-dialog-category]').textContent = project.categories.join(' / ');
+      dialog.querySelector('[data-project-dialog-title]').textContent = project.name;
+      dialog.querySelector('[data-project-dialog-summary]').textContent = project.description;
+      dialog.querySelector('[data-project-dialog-role]').textContent = project.role;
+      dialog.querySelector('[data-project-dialog-platforms]').textContent = project.platforms.join(', ');
+      dialog.querySelector('[data-project-dialog-testing]').textContent = project.testingTypes.join(', ');
+      dialog.querySelector('[data-project-dialog-tools]').textContent = project.tools.join(', ');
+      dialogSections.innerHTML = project.detailSections.map(section => `
+        <div>
+          <h4>${section.title}</h4>
+          <p>${section.description}</p>
+        </div>
+      `).join('');
+      dialogLinks.innerHTML = project.links.map(link => `
+        <a href="${link.href}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>${link.label}
+        </a>
+      `).join('');
+
+      dialog.showModal();
+    });
+
+    closeButton?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
   }
 
   renderProjectCards();
@@ -693,42 +849,35 @@ function populateBugTickets(containerId) {
   if (!container) return;
 
   container.innerHTML = bugTicketsData.map((bug, idx) => `
-    <div class="col-12 col-lg-4 reveal-up" style="animation-delay: ${idx * 90}ms">
-      <article class="bug-ticket-card" data-bug-id="${bug.id}">
-        <button class="bug-ticket-header" type="button" onclick="toggleBugTicket(this)" aria-expanded="false">
-          <div class="bug-header-left">
-            <div class="bug-meta-row">
-              <span class="bug-id-tag">${bug.id}</span>
-              <span class="severity-pill severity-${bug.severity}">${bug.severityLabel}</span>
-            </div>
-            <h4 class="bug-title-text">${bug.title}</h4>
-            <small class="text-muted"><i class="fa-solid fa-desktop me-1"></i>${bug.env}</small>
+    <article class="bug-ticket-card reveal-up" data-bug-id="${bug.id}" data-bug-severity="${bug.severity}" style="animation-delay: ${idx * 90}ms">
+      <button class="bug-ticket-header" type="button" onclick="toggleBugTicket(this)" aria-expanded="false" aria-controls="bug-details-${bug.id}">
+        <span class="bug-ticket-topline">
+          <span class="bug-id-tag">${bug.id}</span>
+          <span class="severity-pill severity-${bug.severity}">${bug.severityLabel}</span>
+        </span>
+        <span class="bug-ticket-heading">${bug.title}</span>
+        <span class="bug-ticket-summary">${bug.actual}</span>
+        <span class="bug-ticket-environment"><i class="fa-solid ${bug.env.toLowerCase().includes('web') ? 'fa-globe' : 'fa-desktop'}" aria-hidden="true"></i>${bug.env}</span>
+        <span class="bug-ticket-action"><span class="bug-ticket-action-label">View full report</span><span class="bug-chevron-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></span>
+      </button>
+      <div class="bug-ticket-body" id="bug-details-${bug.id}" aria-hidden="true">
+        <div class="bug-detail-grid">
+          <div class="bug-detail-box bug-detail-actual">
+            <h4><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Actual result</h4>
+            <p>${bug.actual}</p>
           </div>
-          <div class="bug-chevron-icon">
-            <i class="fa-solid fa-chevron-down"></i>
-          </div>
-        </button>
-        <div class="bug-ticket-body">
-          <div class="bug-detail-grid">
-            <div class="bug-detail-box">
-              <h5><i class="fa-solid fa-circle-xmark text-danger me-1"></i> Actual Defect</h5>
-              <p>${bug.actual}</p>
-            </div>
-            <div class="bug-detail-box">
-              <h5><i class="fa-solid fa-circle-check text-success me-1"></i> Expected Behavior</h5>
-              <p>${bug.expected}</p>
-            </div>
-          </div>
-          <div class="bug-steps-box mb-2">
-            <h5><i class="fa-solid fa-list-ol me-1"></i> Reproduction Steps</h5>
-            <pre>${bug.steps}</pre>
-          </div>
-          <div class="p-2 rounded" style="background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); font-size:0.8rem;">
-            <strong class="text-primary-light"><i class="fa-solid fa-lightbulb me-1"></i> QA Root-Cause Note:</strong> ${bug.rootCause}
+          <div class="bug-detail-box bug-detail-expected">
+            <h4><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Expected result</h4>
+            <p>${bug.expected}</p>
           </div>
         </div>
-      </article>
-    </div>
+        <div class="bug-steps-box">
+          <div class="bug-detail-section-heading"><h4>Reproduction steps</h4><span>${bug.steps.split('\n').length} steps</span></div>
+          <ol>${bug.steps.split('\n').map(step => `<li>${step.replace(/^\d+\.\s*/, '')}</li>`).join('')}</ol>
+        </div>
+        <div class="bug-root-cause"><span class="bug-root-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span><div><span>QA root-cause note</span><p>${bug.rootCause}</p></div></div>
+      </div>
+    </article>
   `).join('');
 }
 
@@ -737,6 +886,9 @@ function toggleBugTicket(btn) {
   const isOpen = card.classList.contains('open');
   card.classList.toggle('open');
   btn.setAttribute('aria-expanded', (!isOpen).toString());
+  card.querySelector('.bug-ticket-body')?.setAttribute('aria-hidden', isOpen.toString());
+  const actionLabel = btn.querySelector('.bug-ticket-action-label');
+  if (actionLabel) actionLabel.textContent = isOpen ? 'View full report' : 'Close report';
 }
 
 function populateSkills(containerId) {
@@ -958,7 +1110,7 @@ function initThemeHoverEffects() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   const cards = document.querySelectorAll(
-    '.glass-card, .card-custom, .tool-card, .pos-card, .project-card, .expertise-card, .process-card, .coverage-item-card, .contact-info-card, .intake-section-card'
+    '.glass-card, .card-custom, .tool-directory-group, .pos-card, .project-card, .expertise-card, .process-card, .coverage-item-card, .contact-info-card, .intake-section-card'
   );
 
   cards.forEach(card => {
