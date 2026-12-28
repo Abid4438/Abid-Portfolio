@@ -29,9 +29,9 @@ const expertiseData = [
   {
     category: 'pos',
     icon: 'fa-cash-register',
-    title: 'POS & Hardware Testing',
-    desc: 'Specialized QA for retail & restaurant POS systems: multi-store sync, thermal printer integrations, offline caching, and payment terminals.',
-    tags: ['Hardware Testing', 'Thermal Printers', 'Offline Recovery', 'Kitchen Displays']
+    title: 'POS Workflow Testing',
+    desc: 'Manual QA across restaurant and retail POS systems, covering ordering, checkout, payments, discounts, inventory, and order handling.',
+    tags: ['Online Ordering', 'Checkout & Payments', 'Inventory', 'Order Lifecycle']
   },
   {
     category: 'api',
@@ -50,9 +50,9 @@ const expertiseData = [
   {
     category: 'api',
     icon: 'fa-database',
-    title: 'Database & SQL Integrity',
-    desc: 'Database verification using SQL queries: validating data persistence, schema constraints, transaction rollbacks, and report data accuracy.',
-    tags: ['SQL Queries', 'Data Integrity', 'CRUD Validation', 'Transactions']
+    title: 'SQL & Backend Data Context',
+    desc: 'Use SQL and SQL Server knowledge from backend development to understand application data and support defect investigation.',
+    tags: ['SQL', 'SQL Server', 'Backend Context', 'Defect Investigation']
   },
   {
     category: 'platform',
@@ -65,22 +65,22 @@ const expertiseData = [
     category: 'platform',
     icon: 'fa-globe',
     title: 'Cross-Browser Compatibility',
-    desc: 'Ensuring seamless visual and functional consistency across Chrome, Safari, Firefox, and Edge with DevTools debugging.',
-    tags: ['Chrome DevTools', 'Safari WebKit', 'Firefox Gecko', 'Layout Consistency']
+    desc: 'Check web applications across browsers and operating systems, using Chrome DevTools to investigate functional and rendering issues.',
+    tags: ['Cross-Browser', 'Cross-OS', 'Chrome DevTools', 'Web Applications']
   },
   {
     category: 'process',
     icon: 'fa-bug-slash',
     title: 'Defect Hunting & Triage',
-    desc: 'Clear, 100% reproducible bug reports formatted with exact steps, logs, expected vs actual behavior, severity tags, and video evidence.',
-    tags: ['Redmine', 'Root-Cause Analysis', 'Severity/Priority', 'Dev Collaboration']
+    desc: 'Log, prioritize, and track defects in Redmine and Jira, then work with developers to reproduce, triage, and resolve issues.',
+    tags: ['Redmine', 'Jira', 'Root-Cause Analysis', 'Developer Collaboration']
   },
   {
     category: 'process',
     icon: 'fa-file-shield',
     title: 'Test Case Design & Strategy',
-    desc: 'Structured, maintainable test case suites with detailed preconditions, execution steps, expected outcomes, and traceability matrices.',
-    tags: ['Test Matrices', 'Traceability', 'Risk-Based Testing', 'UAT Scenarios']
+    desc: 'Design and execute test cases with requirement analysis, using SDLC/STLC and Agile/Scrum practices.',
+    tags: ['Test Case Design', 'Requirement Analysis', 'SDLC/STLC', 'Agile/Scrum']
   },
   {
     category: 'core',
@@ -93,44 +93,44 @@ const expertiseData = [
     category: 'platform',
     icon: 'fa-mobile-screen-button',
     title: 'Mobile App Testing',
-    desc: 'Native and hybrid mobile app validation covering gestures, background state handling, push notifications, network dropouts, and orientation.',
-    tags: ['Gesture Testing', 'Network Drops', 'Push Alerts', 'App Lifecycle']
+    desc: 'Validate native mobile app workflows on Android and iOS as part of cross-platform testing.',
+    tags: ['Android', 'iOS', 'Native Mobile Apps', 'Cross-Platform']
   },
   {
     category: 'core',
     icon: 'fa-code-compare',
     title: 'Developer Mindset QA',
-    desc: 'Leveraging an ASP.NET Core & C# engineering foundation to read stack traces, inspect code changes, and isolate backend root causes quickly.',
-    tags: ['C# / ASP.NET Core', 'Stack Traces', 'Console Debugging', 'Code Reviews']
+    desc: 'Apply ASP.NET Core development experience to understand application behavior, investigate defects, and collaborate with developers.',
+    tags: ['C# / ASP.NET Core', 'Backend Features', 'Root-Cause Analysis', 'Developer Collaboration']
   }
 ];
 
 const toolsData = [
-  { icon: 'fa-paper-plane', name: 'Postman', cat: 'API Testing', desc: 'REST API validation, endpoint tests, headers & auth tokens', badge: 'Expert' },
+  { icon: 'fa-paper-plane', name: 'Postman', cat: 'API Testing', desc: 'Request and response checks, status code validation, and API testing' },
   { icon: 'fa-ticket', name: 'Jira', cat: 'Defect Tracking', desc: 'Defect logging, prioritization, and issue tracking' },
-  { icon: 'fa-ticket', name: 'Redmine', cat: 'Defect Tracking', desc: 'Issue logging, lifecycle triage, attachments & ticket tracking', badge: 'Advanced' },
-  { icon: 'fa-chrome', name: 'Chrome DevTools', cat: 'Inspection', desc: 'Network analysis, browser inspection, and responsive checks', badge: 'Advanced' },
-  { icon: 'fa-code', name: 'VS Code Debugger', cat: 'Code Analysis', desc: 'Source inspection, debugging, and root-cause analysis', badge: 'Advanced' },
+  { icon: 'fa-ticket', name: 'Redmine', cat: 'Defect Tracking', desc: 'Defect logging, prioritization, and issue tracking' },
+  { icon: 'fa-chrome', name: 'Chrome DevTools', cat: 'Inspection', desc: 'Network analysis, browser inspection, and responsive checks' },
+  { icon: 'fa-code', name: 'VS Code Debugger', cat: 'Code Analysis', desc: 'Debug application behavior and help isolate root causes' },
   { icon: 'fa-gauge-high', name: 'JMeter', cat: 'Basic Load Testing', desc: 'Basic load testing and response observation' },
   { icon: 'fa-file-excel', name: 'MS Excel', cat: 'Documentation & Reporting', desc: 'QA notes, test records, and reporting' },
   { icon: 'fa-file-word', name: 'MS Word', cat: 'Documentation & Reporting', desc: 'QA documentation and reporting' },
-  { icon: 'fa-database', name: 'SQL / Databases', cat: 'Data Verification', desc: 'Complex SELECT queries, JOINs, transaction verification', badge: 'Advanced' },
-  { icon: 'fa-cubes', name: 'C# / ASP.NET Core', cat: 'Development', desc: 'Backend architecture, MVC structure, OOP fundamentals', badge: 'Proficient' },
-  { icon: 'fa-code-branch', name: 'Git & GitHub', cat: 'Version Control', desc: 'Branching, PR reviews, release tracking, commit history', badge: 'Advanced' },
-  { icon: 'fa-wand-magic-sparkles', name: 'AI-Augmented QA', cat: 'Modern Tools', desc: 'Cursor, Claude, Codex, Grok, and Jasper' },
+  { icon: 'fa-database', name: 'SQL / Databases', cat: 'Data Verification', desc: 'SQL and SQL Server knowledge from backend development' },
+  { icon: 'fa-cubes', name: 'C# / ASP.NET Core', cat: 'Development', desc: 'Backend architecture, MVC structure, OOP fundamentals' },
+  { icon: 'fa-code-branch', name: 'Git & GitHub', cat: 'Version Control', desc: 'Branching, PR reviews, release tracking, commit history' },
+  { icon: 'fa-wand-magic-sparkles', name: 'AI-Augmented QA', cat: 'Modern Tools', desc: 'Cursor, Claude, and Codex for test scripting, debugging, and QA documentation' },
   { icon: 'fa-code', name: 'React / TypeScript', cat: 'Web Development', desc: 'React, TypeScript, Vite, Tailwind CSS, Zustand, and Zod' },
   { icon: 'fa-laptop-code', name: 'Web Technologies', cat: 'Development', desc: 'JavaScript, C++, SQL, HTML/CSS, SQL Server, MVC, Bootstrap, and jQuery' }
 ];
 
 const posModulesData = [
-  { icon: 'fa-boxes-stacked', title: 'Inventory & Stock Control', desc: 'Real-time quantity updates, low-stock threshold alerts, warehouse-to-store transfers, and barcode scanning accuracy.' },
-  { icon: 'fa-cart-shopping', title: 'Order Flow Lifecycle', desc: 'Validation from customer cart to kitchen ticket routing, table assignments, discounts, modifiers, and receipt generation.' },
-  { icon: 'fa-credit-card', title: 'Payment Processing', desc: 'Cash handling, card terminals, split-bill mathematics, tips calculation, discount codes, and full/partial refund edge cases.' },
-  { icon: 'fa-print', title: 'Receipt & Kitchen Printers', desc: 'Thermal ESC/POS printing, paper roll widths, network/USB/Bluetooth print queues, and formatting consistency under load.' },
-  { icon: 'fa-tv', title: 'Kitchen Display System (KDS)', desc: 'Real-time order routing, color-coded preparation timers, bump bar interactions, and order status sync across stations.' },
-  { icon: 'fa-wifi', title: 'Offline Mode & Sync', desc: 'Local storage offline transaction caching, auto-reconnect sync queues, conflict resolution, and zero data loss on network drops.' },
-  { icon: 'fa-file-invoice-dollar', title: 'Shift & EOD Reports', desc: 'End-of-day financial reconciliation, cashier float registers, tax reports, item sales breakdown, and audit trails.' },
-  { icon: 'fa-store', title: 'Multi-Store Management', desc: 'Centralized catalog updates, multi-branch price variations, supplier purchase orders, and user role permission limits.' }
+  { icon: 'fa-globe', title: 'Online Ordering & Cart', desc: 'Validate customer-facing ordering journeys, customer accounts, cart behavior, and the handoff into POS order management.' },
+  { icon: 'fa-credit-card', title: 'Checkout & Payments', desc: 'Test checkout steps and payment behavior as part of complete ecommerce and POS order flows.' },
+  { icon: 'fa-tags', title: 'Promotions & Discounts', desc: 'Check promo codes and discounts through cart, checkout, and order handling workflows.' },
+  { icon: 'fa-arrows-rotate', title: 'Order Lifecycle', desc: 'Follow an order from online placement through POS management and subsequent handling.' },
+  { icon: 'fa-boxes-stacked', title: 'Inventory', desc: 'Validate inventory-related behavior alongside ordering and POS workflows.' },
+  { icon: 'fa-cash-register', title: 'Restaurant & Retail POS', desc: 'Perform end-to-end manual QA on live international POS systems for restaurant and retail use.' },
+  { icon: 'fa-gear', title: 'Admin & Back Office', desc: 'Test administration and back-office management flows connected to ecommerce and POS operations.' },
+  { icon: 'fa-user', title: 'Customer Accounts', desc: 'Include customer account journeys in end-to-end ecommerce testing.' }
 ];
 
 const processStepsData = [
@@ -159,7 +159,7 @@ const processStepsData = [
     num: '04',
     icon: 'fa-play',
     title: 'Execute & Validate',
-    desc: 'Run manual, functional, boundary, regression, and exploratory suites across live builds, hardware terminals, and devices.',
+    desc: 'Run manual, functional, regression, and exploratory checks across POS, desktop, mobile, and web applications.',
     deliv: 'Execution Logs & Test Matrix'
   },
   {
@@ -184,44 +184,43 @@ const experienceData = [
     company: 'Arkhitech',
     location: 'Lahore, Pakistan',
     duration: 'Sep 2025 - Present',
-    summary: 'End-to-end manual QA across live restaurant and retail POS systems, a team-management web application, and a restaurant drink-pairing recommendation engine.',
+    summary: 'End-to-end manual QA across live international restaurant and retail POS systems (Electron desktop and native mobile apps), a team-management web application, and a restaurant drink-pairing recommendation engine.',
     highlights: [
-      'Test complete ecommerce flows from online ordering websites through POS order management, including cart, checkout, payments, discounts, inventory, and order handling.',
-      'Execute functional, regression, smoke, sanity, exploratory, UAT, and end-to-end testing across Windows, macOS, Android, and iOS.',
-      'Test APIs with Postman and debug with Chrome DevTools and the VS Code debugger to isolate root causes.',
+      'Test ecommerce flows from customer-facing online ordering websites through POS order management, including cart, checkout, payments, discounts, inventory, and order handling.',
+      'Run functional, regression, smoke, sanity, exploratory, UAT, and end-to-end testing across Windows, macOS, Android, and iOS.',
+      'Test APIs with Postman and use Chrome DevTools and the VS Code debugger to isolate root causes.',
       'Log, prioritize, and track defects in Redmine and Jira; work with developers to reproduce, triage, and resolve issues, helping reduce turnaround on critical bugs.',
-      'Perform cross-browser and cross-OS compatibility testing and use Cursor, Claude, and Codex to accelerate QA scripting, debugging, and documentation.',
-      'Contribute to process improvements that support product reliability and QA standards.'
+      'Perform cross-browser and cross-OS compatibility testing.',
+      'Use Cursor, Claude, and Codex to support QA scripting, debugging, and documentation.'
     ],
     types: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'E2E', 'Cross-Platform'],
-    tools: ['Postman', 'Jira', 'Redmine', 'Chrome DevTools', 'VS Code Debugger', 'Cursor', 'Claude', 'Codex']
+    tools: ['Postman', 'Redmine', 'Jira', 'Chrome DevTools', 'VS Code Debugger', 'Cursor', 'Claude', 'Codex']
   },
   {
-    role: 'Software Engineer — ASP.NET Core Developer',
+    role: 'Software Engineer - ASP.NET Core Developer',
     company: 'SirizApps',
     location: 'Lahore, Pakistan',
     duration: 'Jan 2024 - Jul 2025',
-    summary: 'Engineered scalable backend solutions and web services utilizing ASP.NET Core, MVC architecture, C#, and Microsoft SQL Server.',
+    summary: 'Developed and maintained web applications using ASP.NET Core, MVC, and SQL Server.',
     highlights: [
-      'Built and maintained MVC web applications with clean database relationships, CRUD modules, and secure RESTful endpoints.',
-      'Conducted unit validation, code reviews, and debugging sessions to ensure code stability, security, and high application reliability.',
-      'Gained deep full-stack insights into software architecture, enabling superior root-cause defect analysis in QA roles.'
+      'Built and debugged backend features, strengthening root-cause analysis during testing.',
+      'Followed structured development and code review practices to support application reliability and quality.'
     ],
-    types: ['ASP.NET Core', 'C# Backend', 'SQL Database', 'REST APIs', 'Unit Verification'],
-    tools: ['C#', 'ASP.NET Core', 'SQL Server', 'Visual Studio', 'Git']
+    types: ['ASP.NET Core', 'MVC', 'Backend Development', 'SQL Server', 'Code Review'],
+    tools: ['C#', 'ASP.NET Core', 'MVC', 'SQL Server']
   },
   {
     role: 'Web Developer',
     company: 'Perfect Solution',
     location: 'Islamabad, Pakistan',
     duration: 'Jun 2023 - Dec 2023',
-    summary: 'Developed dynamic web applications, built responsive user interfaces, and conducted pre-release functional testing.',
+    summary: 'Developed full-stack web features and tested new functionality before release.',
     highlights: [
-      'Designed responsive interfaces using Bootstrap, HTML5, CSS3, and JavaScript with cross-browser compatibility across all devices.',
-      'Performed initial QA smoke checks and edge-case UI tests before handing deliverables over to client staging environments.'
+      'Built web features using C#, JavaScript, HTML, and Bootstrap.',
+      'Tested and validated functionality before release, gaining early experience with QA workflows.'
     ],
-    types: ['Web Development', 'UI/UX Testing', 'Responsive Design', 'Smoke QA'],
-    tools: ['JavaScript', 'HTML5/CSS3', 'Bootstrap', 'C#', 'SQL']
+    types: ['Web Development', 'Functional Testing', 'C#', 'JavaScript', 'Bootstrap'],
+    tools: ['C#', 'JavaScript', 'HTML', 'Bootstrap']
   }
 ];
 
@@ -233,7 +232,7 @@ const projectCardsData = [
     platforms: ['Electron desktop (Windows/macOS)', 'Android', 'iOS', 'Web'],
     testingTypes: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'End-to-End', 'Cross-platform / Cross-browser'],
     tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code Debugger'],
-    description: 'Manual QA of a point-of-sale system, covering core workflows such as inventory, thermal printing, payment flows, and offline sync.',
+    description: 'Manual QA of a POS system, including end-to-end ordering, checkout, payments, inventory, and order-management workflows.',
     links: []
   },
   {
@@ -243,7 +242,7 @@ const projectCardsData = [
     platforms: ['Electron desktop (Windows/macOS)', 'Android', 'iOS', 'Web'],
     testingTypes: ['Functional', 'Regression', 'Smoke', 'Sanity', 'Exploratory', 'UAT', 'End-to-End', 'Cross-platform / Cross-browser'],
     tools: ['Postman', 'Redmine', 'Chrome DevTools', 'VS Code Debugger'],
-    description: 'Manual QA of a point-of-sale system, covering core workflows such as inventory, thermal printing, payment flows, and offline sync.',
+    description: 'Manual QA of a POS system, including end-to-end ordering, checkout, payments, inventory, and order-management workflows.',
     links: []
   },
   {
@@ -309,45 +308,45 @@ const bugTicketsData = [
 
 const skillsData = [
   { name: 'Manual & Functional Testing', pct: 95 },
-  { name: 'POS Domain & Hardware Testing', pct: 95 },
+  { name: 'Ecommerce & POS Workflows', pct: 95 },
   { name: 'Regression, Smoke & Sanity Testing', pct: 92 },
-  { name: 'Bug Reporting & Test Case Design', pct: 92 },
-  { name: 'Cross-Platform (Windows, Mac, Mobile)', pct: 90 },
-  { name: 'API Testing & Debugging (Postman)', pct: 85 },
-  { name: 'Database Testing & SQL Queries', pct: 82 },
-  { name: 'ASP.NET Core & C# Development', pct: 75 }
+  { name: 'Test Case Design & Defect Tracking', pct: 92 },
+  { name: 'Cross-Platform & Cross-Browser Testing', pct: 90 },
+  { name: 'API Testing with Postman', pct: 85 },
+  { name: 'JMeter (Basic Load Testing)', pct: 70 },
+  { name: 'ASP.NET Core, C# & SQL Server', pct: 75 }
 ];
 
 const whyPointsData = [
   {
     icon: 'fa-magnifying-glass-chart',
-    title: 'Meticulous Eye for Detail',
-    desc: 'I spot subtle UI anomalies, edge-case race conditions, and boundary breakdowns that average testing overlooks.'
+    title: 'Careful Defect Analysis',
+    desc: 'I investigate application behavior, record clear reproduction details, and use developer tools to help isolate root causes.'
   },
   {
     icon: 'fa-code',
-    title: 'Developer Mindset QA',
-    desc: 'With my ASP.NET Core & C# background, I understand backend logic, inspect stack traces, and speak the developer\'s language.'
+    title: 'Developer Background',
+    desc: 'My ASP.NET Core and C# experience helps me understand backend features and collaborate with development teams.'
   },
   {
     icon: 'fa-cash-register',
-    title: 'Real-World POS Domain Mastery',
-    desc: 'Deep, hands-on experience validating complex restaurant & retail POS operations, kitchen displays, and hardware printers.'
+    title: 'End-to-End POS Experience',
+    desc: 'I test restaurant and retail POS systems across online ordering, checkout, payments, inventory, and order handling.'
   },
   {
     icon: 'fa-file-circle-check',
-    title: '100% Reproducible Bug Logs',
-    desc: 'Clear, comprehensive bug reports with steps, environment data, payloads, and expected vs actual outcomes save dev hours.'
+    title: 'Structured QA Process',
+    desc: 'I design and execute test cases, report defects in Redmine and Jira, and work with developers through triage and resolution.'
   },
   {
     icon: 'fa-arrows-split-up-and-left',
-    title: 'Multi-Platform Mastery',
-    desc: 'Skilled in cross-platform validation across Windows, macOS, Android, iOS, and Electron desktop frameworks.'
+    title: 'Four-Platform Coverage',
+    desc: 'My cross-platform QA includes Windows, macOS, Android, and iOS, alongside browser-based workflows.'
   },
   {
     icon: 'fa-bolt',
-    title: 'Fast Turnaround & Reliability',
-    desc: 'Dedicated to rapid test execution, swift smoke check turnarounds, and dependable release verification on every build.'
+    title: 'AI-Assisted QA',
+    desc: 'I use Cursor, Claude, and Codex to support test scripting, debugging, and QA documentation.'
   }
 ];
 
