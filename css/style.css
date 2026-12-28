@@ -1405,6 +1405,56 @@ select.form-control-custom option {
   box-shadow: 0 8px 20px rgba(132, 147, 226, 0.28);
   flex-shrink: 0;
 }
+.intake-stepper {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1.25rem;
+  background: rgba(15, 20, 29, 0.86);
+}
+.intake-progress-track {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.intake-progress-track span {
+  display: block;
+  width: 20%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-primary);
+  transition: width 0.25s ease;
+}
+.intake-step-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.85rem 0 0.65rem;
+}
+.intake-step-list li {
+  color: #9299aa;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+.intake-step-list li.is-current,
+.intake-step-list li.is-complete { color: #d7dcff; }
+.intake-step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+.intake-step-actions-next-only { justify-content: flex-end; }
+#projectIntakeForm [data-intake-step] { scroll-margin-top: 6.5rem; }
+#projectIntakeForm [data-intake-step][hidden],
+#projectIntakeForm #projectSubmitPanel[hidden] { display: none !important; }
 .intake-benefit-icon {
   width: 2.75rem;
   height: 2.75rem;
@@ -1421,13 +1471,28 @@ select.form-control-custom option {
   gap: 0.55rem;
 }
 .intake-pill-label {
+  position: relative;
   cursor: pointer;
   margin: 0;
   user-select: none;
 }
 .intake-pill-label input[type="checkbox"],
 .intake-pill-label input[type="radio"] {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.intake-pill-label input[type="checkbox"]:focus-visible + span,
+.intake-pill-label input[type="radio"]:focus-visible + span {
+  outline: 2px solid #a9b4ff;
+  outline-offset: 3px;
 }
 .intake-pill-label span {
   display: inline-flex;

@@ -6,6 +6,20 @@
   <meta name="theme-color" content="#08090c" />
   <title>Project Inquiry &amp; Scope Planner — Abid Ali | Software QA Engineer</title>
   <meta name="description" content="Submit your comprehensive project requirements, technical architecture, and QA testing expectations to receive an accurate scope, timeline, and tailored test strategy." />
+  <link rel="canonical" href="https://projectwithabid.netlify.app/project-planner.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://projectwithabid.netlify.app/project-planner.html" />
+  <meta property="og:title" content="Project Scope - Abid Ali QA" />
+  <meta property="og:description" content="Share your project goals and testing needs in a guided five-step QA scope form." />
+  <meta property="og:image" content="https://projectwithabid.netlify.app/assets/images/og-portfolio.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Abid Ali, Software QA Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Project Scope - Abid Ali QA" />
+  <meta name="twitter:description" content="Share your project goals and testing needs in a guided five-step QA scope form." />
+  <meta name="twitter:image" content="https://projectwithabid.netlify.app/assets/images/og-portfolio.png" />
   
   <!-- Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +33,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261226-cv-projects" />
+  <link rel="stylesheet" href="css/style.css?v=20261228-intake-wizard" />
 </head>
 <body>
 
@@ -42,7 +56,7 @@
         <li class="nav-item"><a class="nav-link" href="index.html#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
       </ul>
       <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
-        <a href="contact.html" class="btn btn-primary-glow rounded-pill px-4 py-2">
+        <a href="index.html#contact" class="btn btn-primary-glow rounded-pill px-4 py-2">
           <i class="fa-solid fa-paper-plane me-2"></i>Hire Me
         </a>
       </div>
@@ -107,9 +121,24 @@
       <div class="col-12 col-xl-10">
         
         <form id="projectIntakeForm" novalidate>
-          
+          <div class="intake-stepper mb-4" id="projectIntakeStepper" aria-label="Project scope progress">
+            <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
+              <p class="mb-0 fw-semibold text-white" id="projectStepStatus" aria-live="polite">Step 1 of 5: Contact</p>
+              <span class="small text-muted" id="projectStepPercent">20%</span>
+            </div>
+            <div class="intake-progress-track" id="projectIntakeProgress" role="progressbar" aria-label="Project scope form progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><span></span></div>
+            <ol class="intake-step-list" aria-label="Project scope steps">
+              <li data-intake-label="0" aria-current="step">1 Contact</li>
+              <li data-intake-label="1">2 Project</li>
+              <li data-intake-label="2">3 Tech</li>
+              <li data-intake-label="3">4 QA</li>
+              <li data-intake-label="4">5 Timeline</li>
+            </ol>
+            <p class="text-muted small mb-0">Required: name, email, project name, short overview, one project type, and one QA service. Other details are optional.</p>
+          </div>
+
           <!-- SECTION 1: Client & Stakeholder Information -->
-          <div class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
+          <div id="projectStepContact" data-intake-step="0" class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
             <div class="intake-section-header">
               <span class="intake-step-badge">01</span>
               <div>
@@ -132,8 +161,8 @@
                 <input type="email" class="form-control form-control-custom" id="clientEmail" name="clientEmail" placeholder="e.g. john@company.com" required />
               </div>
               <div class="col-12 col-md-6">
-                <label for="clientPhone" class="form-label small fw-semibold text-light">Phone / WhatsApp Number <span class="text-danger">*</span></label>
-                <input type="tel" class="form-control form-control-custom" id="clientPhone" name="clientPhone" placeholder="e.g. +1 (555) 000-0000 or +92 300 0000000" required />
+                <label for="clientPhone" class="form-label small fw-semibold text-light">Phone / WhatsApp Number (optional)</label>
+                <input type="tel" class="form-control form-control-custom" id="clientPhone" name="clientPhone" placeholder="Optional: +1 (555) 000-0000 or +92 300 0000000" />
               </div>
               <div class="col-12 col-md-6">
                 <label for="clientLocation" class="form-label small fw-semibold text-light">Country &amp; Time Zone</label>
@@ -151,7 +180,7 @@
           </div>
 
           <!-- SECTION 2: Project Overview & Identity -->
-          <div class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
+          <div id="projectStepDetails" data-intake-step="1" class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
             <div class="intake-section-header">
               <span class="intake-step-badge">02</span>
               <div>
@@ -205,7 +234,8 @@
               <div class="col-12 col-md-6">
                 <label for="projectDomain" class="form-label small fw-semibold text-light">Industry / Business Domain</label>
                 <select class="form-select form-control-custom" id="projectDomain" name="projectDomain">
-                  <option value="Restaurant & Hospitality" selected>Restaurant &amp; Hospitality (F&amp;B)</option>
+                  <option value="" selected>Select an industry (optional)</option>
+                  <option value="Restaurant & Hospitality">Restaurant &amp; Hospitality (F&amp;B)</option>
                   <option value="Retail & Inventory Management">Retail &amp; Inventory Management</option>
                   <option value="E-Commerce & Digital Goods">E-Commerce &amp; Digital Goods</option>
                   <option value="FinTech & Payment Processing">FinTech &amp; Payment Processing</option>
@@ -219,9 +249,10 @@
 
               <!-- Project Stage -->
               <div class="col-12 col-md-6">
-                <label for="projectStage" class="form-label small fw-semibold text-light">Current Project Stage <span class="text-danger">*</span></label>
-                <select class="form-select form-control-custom" id="projectStage" name="projectStage" required>
-                  <option value="Ready for QA & Staging Testing" selected>Ready for Pre-Release Staging QA</option>
+                <label for="projectStage" class="form-label small fw-semibold text-light">Current Project Stage (optional)</label>
+                <select class="form-select form-control-custom" id="projectStage" name="projectStage">
+                  <option value="" selected>Select a stage (optional)</option>
+                  <option value="Ready for QA & Staging Testing">Ready for Pre-Release Staging QA</option>
                   <option value="In Active Development (Sprint QA)">In Active Development (Ongoing Sprint QA)</option>
                   <option value="Production Live with Bugs">Live Production with Critical Bug Leakage</option>
                   <option value="Feature Expansion & Regression">New Feature Release &amp; Regression Cycle</option>
@@ -238,7 +269,7 @@
           </div>
 
           <!-- SECTION 3: Technical Architecture & Environment -->
-          <div class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
+          <div id="projectStepTech" data-intake-step="2" class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
             <div class="intake-section-header">
               <span class="intake-step-badge">03</span>
               <div>
@@ -309,7 +340,7 @@
           </div>
 
           <!-- SECTION 4: Required QA & Engineering Scope -->
-          <div class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
+          <div id="projectStepQA" data-intake-step="3" class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
             <div class="intake-section-header">
               <span class="intake-step-badge">04</span>
               <div>
@@ -323,8 +354,8 @@
               <div class="col-12">
                 <label class="form-label small fw-semibold text-light d-block mb-2">QA Services &amp; Testing Types (Select all that apply) <span class="text-danger">*</span></label>
                 <div class="intake-pill-group">
-                  <label class="intake-pill-label"><input type="checkbox" name="qaServices" value="Manual Functional Testing" checked /><span><i class="fa-solid fa-check me-1"></i>Manual Functional Testing</span></label>
-                  <label class="intake-pill-label"><input type="checkbox" name="qaServices" value="POS Domain & Offline Sync QA" checked /><span><i class="fa-solid fa-cash-register me-1"></i>POS &amp; Offline Sync QA</span></label>
+                  <label class="intake-pill-label"><input type="checkbox" name="qaServices" value="Manual Functional Testing" /><span><i class="fa-solid fa-check me-1"></i>Manual Functional Testing</span></label>
+                  <label class="intake-pill-label"><input type="checkbox" name="qaServices" value="POS Domain & Offline Sync QA" /><span><i class="fa-solid fa-cash-register me-1"></i>POS &amp; Offline Sync QA</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="qaServices" value="Regression & Smoke Test Cycles" /><span><i class="fa-solid fa-arrows-rotate me-1"></i>Regression &amp; Smoke Cycles</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="qaServices" value="REST API & Postman Payload Validation" /><span><i class="fa-solid fa-paper-plane me-1"></i>REST API Testing (Postman)</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="qaServices" value="Database & SQL Query Integrity" /><span><i class="fa-solid fa-database me-1"></i>Database SQL Integrity</span></label>
@@ -340,11 +371,11 @@
               <div class="col-12">
                 <label class="form-label small fw-semibold text-light d-block mb-2">Target OS &amp; Browser Matrix</label>
                 <div class="intake-pill-group">
-                  <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="Windows 10 / 11 Desktop" checked /><span>Windows 10 / 11</span></label>
+                  <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="Windows 10 / 11 Desktop" /><span>Windows 10 / 11</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="macOS Desktop" /><span>macOS</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="Android Phones & Tablets" /><span>Android Phones/Tablets</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="iOS (iPhones & iPads)" /><span>iOS (iPhones &amp; iPads)</span></label>
-                  <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="Google Chrome" checked /><span>Chrome</span></label>
+                  <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="Google Chrome" /><span>Chrome</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="Apple Safari" /><span>Safari</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="Mozilla Firefox" /><span>Firefox</span></label>
                   <label class="intake-pill-label"><input type="checkbox" name="targetMatrix" value="Microsoft Edge" /><span>Edge</span></label>
@@ -360,7 +391,7 @@
           </div>
 
           <!-- SECTION 5: Timeline, Budget & Project Assets -->
-          <div class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
+          <div id="projectStepTimeline" data-intake-step="4" class="glass-card intake-section-card p-4 p-md-5 mb-4 reveal-up">
             <div class="intake-section-header">
               <span class="intake-step-badge">05</span>
               <div>
@@ -371,9 +402,10 @@
 
             <div class="row g-3 mt-2">
               <div class="col-12 col-md-6">
-                <label for="urgencyLevel" class="form-label small fw-semibold text-light">Target Start Timeline <span class="text-danger">*</span></label>
-                <select class="form-select form-control-custom" id="urgencyLevel" name="urgencyLevel" required>
-                  <option value="Immediate / ASAP (< 48 Hours)" selected>Immediate / ASAP (&lt; 48 Hours)</option>
+                <label for="urgencyLevel" class="form-label small fw-semibold text-light">Target Start Timeline (optional)</label>
+                <select class="form-select form-control-custom" id="urgencyLevel" name="urgencyLevel">
+                  <option value="" selected>Select a timeline (optional)</option>
+                  <option value="Immediate / ASAP (< 48 Hours)">Immediate / ASAP (&lt; 48 Hours)</option>
                   <option value="Within 1 Week">Within 1 Week</option>
                   <option value="Within 2-4 Weeks">Within 2–4 Weeks</option>
                   <option value="Flexible / Planning Ahead">Flexible / Planning Ahead</option>
@@ -384,18 +416,20 @@
                 <input type="text" class="form-control form-control-custom" id="targetDeadline" name="targetDeadline" placeholder="e.g. End of Month / Oct 15, 2026" />
               </div>
               <div class="col-12 col-md-6">
-                <label for="engagementModel" class="form-label small fw-semibold text-light">Engagement Model</label>
+                <label for="engagementModel" class="form-label small fw-semibold text-light">Engagement Model (optional)</label>
                 <select class="form-select form-control-custom" id="engagementModel" name="engagementModel">
-                  <option value="Full-Time Dedicated QA Role" selected>Full-Time Dedicated QA Role</option>
+                  <option value="" selected>Choose an engagement model (optional)</option>
+                  <option value="Full-Time Dedicated QA Role">Full-Time Dedicated QA Role</option>
                   <option value="Fixed-Scope Milestone Project">Fixed-Scope Milestone Project</option>
                   <option value="Hourly / Time & Materials">Hourly / On-Demand QA Cycles</option>
                   <option value="Monthly Retainer QA">Monthly Retainer QA Support</option>
                 </select>
               </div>
               <div class="col-12 col-md-6">
-                <label for="budgetRange" class="form-label small fw-semibold text-light">Estimated Budget Range</label>
+                <label for="budgetRange" class="form-label small fw-semibold text-light">Estimated Budget Range (optional)</label>
                 <select class="form-select form-control-custom" id="budgetRange" name="budgetRange">
-                  <option value="Market Competitive / Standard Rate" selected>Standard Market Rate (Open to discussion)</option>
+                  <option value="" selected>Prefer not to say (optional)</option>
+                  <option value="Market Competitive / Standard Rate">Standard Market Rate (Open to discussion)</option>
                   <option value="$500 - $1,500">$500 – $1,500 USD</option>
                   <option value="$1,500 - $3,500">$1,500 – $3,500 USD</option>
                   <option value="$3,500 - $6,000+">$3,500 – $6,000+ USD</option>
@@ -418,11 +452,12 @@
           </div>
 
           <!-- SUBMIT ACTION BAR -->
-          <div class="glass-card p-4 p-md-5 text-center reveal-up" style="background: linear-gradient(135deg, rgba(132,147,226,0.2) 0%, rgba(132,147,226,0.15) 100%); border-color: rgba(167,139,250,0.35);">
+          <div id="projectSubmitPanel" class="glass-card p-4 p-md-5 text-center reveal-up" style="background: linear-gradient(135deg, rgba(132,147,226,0.2) 0%, rgba(132,147,226,0.15) 100%); border-color: rgba(167,139,250,0.35);">
             <h3 class="h4 fw-bold text-white mb-2">Ready to Launch Quality Assurance?</h3>
             <p class="text-white-75 small mb-4 mx-auto" style="max-width: 580px;">
               Review your details above and click submit. You will receive a structured scope review, test strategy breakdown, and scheduling confirmation within 24 hours.
             </p>
+            <p class="text-muted small mt-3 mb-4">Your details are emailed to Abid Ali for review and follow-up. Please do not include passwords, access tokens, or secret API keys.</p>
             <div class="d-flex justify-content-center flex-wrap gap-3">
               <button type="submit" class="btn btn-primary-glow btn-lg rounded-pill px-5 py-3" id="intakeSubmitBtn" aria-busy="false">
                 <i class="fa-solid fa-paper-plane me-2"></i>Submit Project Blueprint
@@ -449,7 +484,7 @@
     <div class="d-flex gap-3">
       <a href="https://www.linkedin.com/in/abidali4438" target="_blank" rel="noopener" class="text-muted"><i class="fa-brands fa-linkedin fs-6"></i> LinkedIn</a>
       <a href="mailto:abidaliaslam282@gmail.com" class="text-muted"><i class="fa-solid fa-envelope fs-6"></i> Email</a>
-      <a href="contact.html" class="text-muted"><i class="fa-solid fa-message fs-6"></i> Contact</a>
+      <a href="index.html#contact" class="text-muted"><i class="fa-solid fa-message fs-6"></i> Contact</a>
     </div>
   </div>
 </footer>
@@ -458,6 +493,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- Custom Script -->
-<script src="js/script.js?v=20261228-cv-profile"></script>
+<script src="js/script.js?v=20261228-intake-wizard"></script>
 </body>
 </html>

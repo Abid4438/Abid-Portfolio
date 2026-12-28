@@ -1086,17 +1086,19 @@ function initContactForms() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
-        .then(res => res.json())
-        .then(data => {
-          if (data.success) {
-            showToast(`Thank you, ${payload.name}! Your message has been received. I will respond within 24 hours.`, 'success');
-            form.reset();
-          } else {
-            showToast(data.error || 'Something went wrong. Please try again.', 'warning');
+        .then(async res => {
+          const data = await res.json();
+          if (!res.ok || !data?.success) {
+            throw new Error(data?.error || 'The message could not be sent.');
           }
+          return data;
+        })
+        .then(() => {
+          showToast(`Thank you, ${payload.name}! Your message has been received. I will respond within 24 hours.`, 'success');
+          form.reset();
         })
         .catch(() => {
-          showToast('Network error. Please check your connection and try again.', 'warning');
+          showToast('Your message could not be sent. Please try again; your entries are still here.', 'warning');
         })
         .finally(() => {
           if (submitBtn) {
@@ -1113,6 +1115,128 @@ function initProjectIntakeForm() {
   const form = document.getElementById('projectIntakeForm');
   if (!form) return;
 
+  const stepCards = Array.from(form.querySelectorAll('[data-intake-step]'));
+  const submitPanel = document.getElementById('projectSubmitPanel');
+  const progressTrack = document.getElementById('projectIntakeProgress');
+  const progressFill = progressTrack?.querySelector('span');
+  const stepStatus = document.getElementById('projectStepStatus');
+  const stepPercent = document.getElementById('projectStepPercent');
+  const stepItems = Array.from(form.querySelectorAll('[data-intake-label]'));
+  const stepNames = ['Contact', 'Project', 'Technical details', 'QA needs', 'Timeline'];
+  let activeStep = 0;
+  let goToIntakeStep = () => {};
+
+  if (stepCards.length === stepNames.length && submitPanel && progressTrack) {
+    const validateStep = (step) => {
+      const nameInput = document.getElementById('clientName');
+      const emailInput = document.getElementById('clientEmail');
+      const projectNameInput = document.getElementById('projectName');
+      const projectGoalInput = document.getElementById('projectGoal');
+      const selectedCategories = form.querySelectorAll('input[name="projectType"]:checked');
+      const selectedQAServices = form.querySelectorAll('input[name="qaServices"]:checked');
+
+      if (step === 0) {
+        if (!nameInput?.value.trim()) {
+          showToast('Please enter your full name.', 'warning');
+          nameInput?.focus();
+          return false;
+        }
+        if (!emailInput || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+          showToast('Please enter a valid email address.', 'warning');
+          emailInput?.focus();
+          return false;
+        }
+      }
+
+      if (step === 1) {
+        if (!projectNameInput?.value.trim()) {
+          showToast('Please enter your project name.', 'warning');
+          projectNameInput?.focus();
+          return false;
+        }
+        if (selectedCategories.length === 0) {
+          showToast('Please select at least one project category.', 'warning');
+          form.querySelector('input[name="projectType"]')?.focus();
+          return false;
+        }
+        if (!projectGoalInput?.value.trim()) {
+          showToast('Please describe your project and its main goal.', 'warning');
+          projectGoalInput?.focus();
+          return false;
+        }
+      }
+
+      if (step === 3 && selectedQAServices.length === 0) {
+        showToast('Please select at least one QA service.', 'warning');
+        form.querySelector('input[name="qaServices"]')?.focus();
+        return false;
+      }
+
+      return true;
+    };
+
+    goToIntakeStep = (step, shouldScroll = true) => {
+      activeStep = Math.max(0, Math.min(stepCards.length - 1, step));
+      const percent = Math.round(((activeStep + 1) / stepCards.length) * 100);
+
+      stepCards.forEach((card, index) => {
+        card.hidden = index !== activeStep;
+        card.setAttribute('aria-hidden', String(index !== activeStep));
+      });
+      submitPanel.hidden = activeStep !== stepCards.length - 1;
+      if (progressFill) progressFill.style.width = `${percent}%`;
+      progressTrack.setAttribute('aria-valuenow', String(percent));
+      if (stepStatus) stepStatus.textContent = `Step ${activeStep + 1} of ${stepCards.length}: ${stepNames[activeStep]}`;
+      if (stepPercent) stepPercent.textContent = `${percent}%`;
+      stepItems.forEach((item, index) => {
+        if (index === activeStep) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+        item.classList.toggle('is-current', index === activeStep);
+        item.classList.toggle('is-complete', index < activeStep);
+      });
+
+      if (shouldScroll) {
+        stepCards[activeStep].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const heading = stepCards[activeStep].querySelector('.intake-section-header h3');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+        }
+      }
+    };
+
+    stepCards.forEach((card, index) => {
+      const actions = document.createElement('div');
+      actions.className = `intake-step-actions${index === 0 ? ' intake-step-actions-next-only' : ''}`;
+
+      if (index > 0) {
+        const backButton = document.createElement('button');
+        backButton.type = 'button';
+        backButton.className = 'btn btn-glass rounded-pill px-4';
+        backButton.textContent = 'Back';
+        backButton.addEventListener('click', () => goToIntakeStep(activeStep - 1));
+        actions.appendChild(backButton);
+      }
+
+      if (index < stepCards.length - 1) {
+        const nextButton = document.createElement('button');
+        nextButton.type = 'button';
+        nextButton.className = 'btn btn-primary-glow rounded-pill px-4';
+        nextButton.textContent = index === 2 ? 'Skip technical details' : 'Continue';
+        nextButton.addEventListener('click', () => {
+          if (validateStep(activeStep)) goToIntakeStep(activeStep + 1);
+        });
+        actions.appendChild(nextButton);
+      }
+
+      card.appendChild(actions);
+    });
+
+    form.classList.add('is-stepped');
+    goToIntakeStep(0, false);
+    form.addEventListener('reset', () => window.setTimeout(() => goToIntakeStep(0, false), 0));
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -1123,21 +1247,19 @@ function initProjectIntakeForm() {
     const projectGoalInput = document.getElementById('projectGoal');
 
     if (!nameInput || !nameInput.value.trim()) {
+      goToIntakeStep(0);
       showToast('Please enter your full name.', 'warning');
       nameInput?.focus();
       return;
     }
     if (!emailInput || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+      goToIntakeStep(0);
       showToast('Please enter a valid email address.', 'warning');
       emailInput?.focus();
       return;
     }
-    if (!phoneInput || !phoneInput.value.trim()) {
-      showToast('Please provide your phone / WhatsApp number.', 'warning');
-      phoneInput?.focus();
-      return;
-    }
     if (!projectNameInput || !projectNameInput.value.trim()) {
+      goToIntakeStep(1);
       showToast('Please enter your project name.', 'warning');
       projectNameInput?.focus();
       return;
@@ -1145,11 +1267,13 @@ function initProjectIntakeForm() {
 
     const selectedCategories = Array.from(form.querySelectorAll('input[name="projectType"]:checked')).map(el => el.value);
     if (selectedCategories.length === 0) {
+      goToIntakeStep(1);
       showToast('Please select at least one Project Category / Type.', 'warning');
       return;
     }
 
     if (!projectGoalInput || !projectGoalInput.value.trim()) {
+      goToIntakeStep(1);
       showToast('Please describe your primary business goal and product overview.', 'warning');
       projectGoalInput?.focus();
       return;
@@ -1157,6 +1281,7 @@ function initProjectIntakeForm() {
 
     const selectedQAServices = Array.from(form.querySelectorAll('input[name="qaServices"]:checked')).map(el => el.value);
     if (selectedQAServices.length === 0) {
+      goToIntakeStep(3);
       showToast('Please select at least one QA Service / Testing Type.', 'warning');
       return;
     }
@@ -1173,13 +1298,13 @@ function initProjectIntakeForm() {
       name: nameInput.value.trim(),
       company: document.getElementById('companyName')?.value.trim() || 'N/A',
       email: emailInput.value.trim(),
-      phone: phoneInput.value.trim(),
+      phone: phoneInput?.value.trim() || 'Not provided',
       location: document.getElementById('clientLocation')?.value.trim() || 'N/A',
       preferredCommunication: document.getElementById('prefComm')?.value || 'Email',
       projectName: projectNameInput.value.trim(),
       projectCategories: selectedCategories,
-      industryDomain: document.getElementById('projectDomain')?.value || 'N/A',
-      projectStage: document.getElementById('projectStage')?.value || 'N/A',
+      industryDomain: document.getElementById('projectDomain')?.value || 'Not specified',
+      projectStage: document.getElementById('projectStage')?.value || 'Not specified',
       projectOverview: projectGoalInput.value.trim(),
       frontendStack: Array.from(form.querySelectorAll('input[name="frontendStack"]:checked')).map(el => el.value),
       backendStack: Array.from(form.querySelectorAll('input[name="backendStack"]:checked')).map(el => el.value),
@@ -1188,10 +1313,10 @@ function initProjectIntakeForm() {
       qaServices: selectedQAServices,
       targetMatrix: Array.from(form.querySelectorAll('input[name="targetMatrix"]:checked')).map(el => el.value),
       knownPainPoints: document.getElementById('knownIssues')?.value.trim() || 'None mentioned',
-      targetTimeline: document.getElementById('urgencyLevel')?.value || 'Immediate',
+      targetTimeline: document.getElementById('urgencyLevel')?.value || 'Not specified',
       targetDeadline: document.getElementById('targetDeadline')?.value.trim() || 'Flexible',
-      engagementModel: document.getElementById('engagementModel')?.value || 'Full-Time Dedicated QA',
-      estimatedBudget: document.getElementById('budgetRange')?.value || 'Standard Rate',
+      engagementModel: document.getElementById('engagementModel')?.value || 'Not specified',
+      estimatedBudget: document.getElementById('budgetRange')?.value || 'Not specified',
       assetLinks: document.getElementById('projectLinks')?.value.trim() || 'None provided',
       additionalNotes: document.getElementById('extraNotes')?.value.trim() || 'None',
     };
@@ -1247,28 +1372,18 @@ ${payload.additionalNotes}
       body: JSON.stringify(requestBody),
     })
       .then(async (res) => {
-        if (!res.ok && res.status === 404) {
-          // Fallback to Vercel api endpoint
-          return fetch('/api/contact', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(requestBody),
-          }).then(r => r.json());
+        const data = await res.json();
+        if (!res.ok || !data?.success) {
+          throw new Error(data?.error || 'The request could not be sent.');
         }
-        return res.json();
+        return data;
       })
       .then(data => {
-        if (data.success) {
-          showToast(`Blueprint submitted successfully! Thank you, ${payload.name}. You will receive a structured scope review within 24 hours.`, 'success');
-          form.reset();
-        } else {
-          showToast(`Project details received! Thank you, ${payload.name}. I will review your requirements and reach out within 24 hours.`, 'success');
-          form.reset();
-        }
+        showToast(`Blueprint submitted successfully! Thank you, ${payload.name}. You will receive a structured scope review within 24 hours.`, 'success');
+        form.reset();
       })
       .catch(() => {
-        showToast(`Project details received! Thank you, ${payload.name}. I will review your specifications and contact you promptly.`, 'success');
-        form.reset();
+        showToast('Your project details could not be sent. Please try again; your entries are still here.', 'warning');
       })
       .finally(() => {
         if (submitBtn) {
